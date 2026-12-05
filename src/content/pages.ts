@@ -50,9 +50,9 @@ export const PRESALE = {
 
 export const WHITEPAPER = {
   lead: 'Full technical documentation of vision, architecture, token mechanics, and governance framework.',
-  facts: ['v2.0', '2026', '18 Pages'],
+  facts: ['v3.0', '2026', '19 Pages'],
   toc: ['Executive Summary', 'Market Opportunity', 'Solution Architecture', 'Token Utility', 'Tokenomics', 'Presale Structure', 'Vesting Schedule', 'Treasury Policy', 'Technical Architecture', 'Deployment Strategy', 'Roadmap', 'Governance', 'Security & Risks', 'Legal Disclaimer'],
-  download: 'Download the full technical documentation — 18 pages, BSC (BEP-20)',
+  download: 'Download the full technical documentation — 19 pages, BSC (BEP-20)',
   summary: [
     ['01', 'Executive Summary', 'AIRP Global overview, key metrics, and project snapshot.'],
     ['02', 'Market Opportunity', '$220B+ global airport retail market. 4.8B annual passengers. Problem statement.'],

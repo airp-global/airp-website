@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FAQ } from '../content/pages';
 import { LINKS } from '../content/site';
-import { useT } from '../i18n';
+import { getLang, useT } from '../i18n';
 import { Icon } from '../ui/icons';
 import { Button, Glass, Heading, HL } from '../ui/kit';
 
@@ -43,7 +43,7 @@ export function Whitepaper() {
       <div className="split">
         <Glass as="section"><h2>{W.tocTitle}</h2><ol className="toc">{W.toc.map((t) => <li key={t}>{t}</li>)}</ol></Glass>
         <div className="stack">
-          <Glass as="section"><h2>{W.version}</h2><p>{W.download}</p><Button gold href={LINKS.whitepaperPdf} cursor={T.ui.cursor.open}><Icon name="download" size={18} /> {W.downloadBtn}</Button></Glass>
+          <Glass as="section"><h2>{W.version}</h2><p>{W.download}</p><Button gold href={`/whitepaper/AIRP-Global-Whitepaper-${getLang().toUpperCase()}.pdf`} cursor={T.ui.cursor.open}><Icon name="download" size={18} /> {W.downloadBtn}</Button></Glass>
           {W.summary.map(([n, t, d]) => <Glass as="article" key={n} className="chapter-card"><span className="num">{n}</span><div><h3>{t}</h3><p>{d}</p></div></Glass>)}
         </div>
       </div>

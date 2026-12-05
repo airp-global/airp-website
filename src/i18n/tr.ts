@@ -147,9 +147,9 @@ export const tr: Dict = {
   },
   whitepaper: {
     lead: 'Vizyon, mimari, token mekaniği ve yönetişim çerçevesinin tam teknik dokümantasyonu.',
-    facts: ['v2.0', '2026', '18 Sayfa'],
-    toc: ['Yönetici Özeti', 'Pazar Fırsatı', 'Çözüm Mimarisi', 'Token Kullanımı', 'Tokenomics', 'Ön Satış Yapısı', 'Vesting Takvimi', 'Hazine Politikası', 'Teknik Mimari', 'Dağıtım Stratejisi', 'Yol Haritası', 'Yönetişim', 'Güvenlik ve Riskler', 'Yasal Uyarı'],
-    download: 'Tam teknik dokümantasyonu indirin — 18 sayfa, BSC (BEP-20)',
+    facts: ['v3.0', '2026', '19 Sayfa'],
+    toc: ['Yönetici Özeti', 'Pazar Fırsatı', 'Çözüm Mimarisi', 'Token Kullanımı', 'Tokenomics', 'Ön Satış Yapısı', 'Vesting Takvimi', 'Hazine Politikası', 'Teknik Mimari', 'Yaygınlaştırma Stratejisi', 'Yol Haritası', 'Yönetişim', 'Güvenlik ve Riskler', 'Yasal Uyarı'],
+    download: 'Tam teknik dokümantasyonu indirin — 19 sayfa, BSC (BEP-20)',
     summary: [
       ['01', 'Yönetici Özeti', 'AIRP Global genel bakışı, temel metrikler ve proje özeti.'],
       ['02', 'Pazar Fırsatı', '$220B+ küresel havalimanı perakende pazarı. Yılda 4.8B yolcu. Problem tanımı.'],
@@ -159,7 +159,7 @@ export const tr: Dict = {
       ['08–09', 'Hazine ve Teknik Mimari', 'Çoklu imza yönetişimi, fon dağılımı, akıllı sözleşme çerçevesi.'],
       ['10–13', 'Yol Haritası, Yönetişim ve Güvenlik', 'Dağıtım aşamaları, DAO çerçevesi, risk matrisi ve güvenlik kontrol listesi.'],
     ],
-    label: 'Teknik Dokümantasyon', title: ['AIRP Global', 'Whitepaper'], tocTitle: 'İçindekiler', version: 'Whitepaper v2.0', downloadBtn: 'Whitepaper PDF İndir',
+    label: 'Teknik Dokümantasyon', title: ['AIRP Global', 'Whitepaper'], tocTitle: 'İçindekiler', version: 'Whitepaper v3.0', downloadBtn: 'Whitepaper PDF İndir',
   },
   faq: {
     items: [

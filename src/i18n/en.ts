@@ -63,7 +63,7 @@ export const en = {
   },
   whitepaper: {
     ...WHITEPAPER,
-    label: 'Technical Documentation', title: ['AIRP Global', 'Whitepaper'] as H, tocTitle: 'Table of Contents', version: 'Whitepaper v2.0', downloadBtn: 'Download Whitepaper PDF',
+    label: 'Technical Documentation', title: ['AIRP Global', 'Whitepaper'] as H, tocTitle: 'Table of Contents', version: 'Whitepaper v3.0', downloadBtn: 'Download Whitepaper PDF',
   },
   faq: {
     items: FAQ.map((f) => ({ q: f.q, a: f.a })), cats: [...FAQ_CATEGORIES] as string[],
