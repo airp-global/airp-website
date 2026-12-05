@@ -1,0 +1,22 @@
+/* Metric-matched fallbacks: the late web font never moves the layout */
+@font-face { font-family: 'Geist Fallback'; font-style: normal; src: local('Arial'); size-adjust: 103.8%; ascent-override: 97.3%; descent-override: 28.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Geist Mono Fallback'; font-style: normal; src: local('Consolas'); size-adjust: 109.1%; ascent-override: 92.6%; descent-override: 27.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Fallback'; font-style: italic; src: local('Times New Roman Italic'); size-adjust: 84.7%; ascent-override: 116.9%; descent-override: 36.6%; line-gap-override: 0%; }
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root {
+  --void: #030409; --space: #070B14; --panel: rgba(14, 20, 34, .55);
+  --ion: #3FA9FF; --aurora: #7CF4FF; --gold: #E8C98A; --chrome: #EEF2F7; --muted: #8A94A6;
+  --hair: rgba(238, 242, 247, .13);
+  --sans: 'Geist Variable', 'Geist Fallback', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono Fallback', 'Courier New', ui-monospace, monospace;
+  --serif: 'Instrument Serif', 'Instrument Fallback', Georgia, serif;
+  --fs-mega: clamp(2.9rem, 9.2vw, 13rem);
+  --fs-display: clamp(2.5rem, 6.4vw, 8rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + .5vw, 1.6rem);
+  --fs-lead: clamp(1.05rem, .98rem + .35vw, 1.35rem);
+  --fs-body: clamp(1rem, .97rem + .12vw, 1.1rem);
+  --fs-label: clamp(.75rem, .73rem + .1vw, .84rem);
+  --gutter: clamp(20px, 5vw, 96px);
+  --out: cubic-bezier(.16, 1, .3, 1);
+  --r: 20px;
+}

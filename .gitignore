@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+shots
+*.local
+DESIGN_BRIEF.md
+BUILD_PLAN.md
