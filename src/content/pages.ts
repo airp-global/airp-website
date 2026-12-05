@@ -21,10 +21,10 @@ export const TOKENOMICS = {
 export const ROADMAP = {
   lead: 'Our transparent journey from smart contract foundation to global airport commerce infrastructure.',
   phases: [
-    { status: 'In Progress', title: 'Phase 1: Foundation', items: ['Smart contract finalization', 'Security audit initiation', 'Community building & whitelist', 'Website & documentation launch', 'Strategic partnerships initiation'] },
-    { status: 'Upcoming', title: 'Phase 2: Launch', items: [`Public presale — ${PRESALE_DATE}`, 'Token Generation Event (TGE)', 'PancakeSwap listing', 'Staking platform launch', 'First airport pilot program'] },
-    { status: 'Planned', title: 'Phase 3: Expansion', items: ['Live airport operations launch', 'Tier-2 CEX listing applications', 'Performance & UX optimization', 'B2B airport partnership expansion', 'Mobile app beta release'] },
-    { status: 'Vision', title: 'Phase 4: Global', items: ['Second location pilot (international)', 'Tier-1 CEX listing preparation', 'Governance decentralization (DAO)', 'Cross-chain bridge deployment', '50+ airport network target'] },
+    { when: 'Q1 2027', status: 'In Progress', title: 'Phase 1: Foundation & Presale', items: ['Smart contract finalization', 'Security audit initiation', 'Community building & whitelist', `Public presale — ${PRESALE_DATE}`, 'Token Generation Event (TGE)'] },
+    { when: 'Q2 2027', status: 'Upcoming', title: 'Phase 2: Launch', items: ['PancakeSwap listing', 'Staking platform launch', 'Strategic partnerships initiation', 'First airport pilot program'] },
+    { when: 'Q3 2027', status: 'Planned', title: 'Phase 3: Expansion', items: ['Live airport operations launch', 'Tier-2 CEX listing applications', 'Performance & UX optimization', 'B2B airport partnership expansion', 'Mobile app beta release'] },
+    { when: 'Q4 2027', status: 'Vision', title: 'Phase 4: Global', items: ['Second location pilot (international)', 'Tier-1 CEX listing preparation', 'Governance decentralization (DAO)', 'Cross-chain bridge deployment', '50+ airport network target'] },
   ],
   note: 'Roadmap timelines are estimates based on current planning and may be adjusted based on market conditions and partnership negotiations.',
 };
@@ -72,7 +72,7 @@ export const FAQ: { cat: (typeof FAQ_CATEGORIES)[number][]; q: string; a: string
   { cat: ['Wallets'], q: 'What wallets are supported?', a: "Any BSC-compatible wallet is supported: MetaMask, Trust Wallet, Binance Wallet, and all WalletConnect v2 compatible wallets. Make sure you're connected to the BNB Smart Chain (BSC) network." },
   { cat: ['Presale', 'Wallets'], q: 'What currencies are accepted?', a: 'The presale accepts BNB, USDT (BEP-20), and USDC (BEP-20). Minimum purchase is $50 and maximum is $5,000 per wallet.' },
   { cat: ['Presale', 'Token'], q: 'When will I receive my tokens?', a: '25% is unlocked immediately at TGE (Token Generation Event). The remaining 75% vests linearly over 4 months (~18.75% per month), enforced by immutable smart contract.' },
-  { cat: ['Security'], q: 'Is the smart contract audited?', a: 'A security audit is initiated in Q2 2026 and will be completed before the CEX listing. All contracts use OpenZeppelin audited libraries, ReentrancyGuard protection, and multi-signature treasury control (3/5).' },
+  { cat: ['Security'], q: 'Is the smart contract audited?', a: 'A security audit is being initiated in Q1 2027 and will be completed before the CEX listing. All contracts use OpenZeppelin audited libraries, ReentrancyGuard protection, and multi-signature treasury control (3/5).' },
   { cat: ['Presale', 'Token'], q: 'What happens to unsold tokens?', a: 'All unsold presale tokens are permanently burned at TGE. This is a deflationary mechanism enforced by smart contract — no manual override is possible.' },
   { cat: ['Token'], q: 'What is the total supply?', a: 'The total supply is exactly 1,000,000,000 AIRP — permanently fixed. There is no mint function after deployment, no hidden inflation, and ownership is controlled via multi-signature governance.' },
   { cat: ['Security', 'Token'], q: 'How do I stay updated?', a: 'Follow us on X (@airpglobal) and join the Telegram channel. All announcements including the smart contract address will be published exclusively via official channels.' },

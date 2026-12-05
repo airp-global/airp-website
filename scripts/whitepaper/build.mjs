@@ -136,7 +136,7 @@ function pages(c) {
     <div class="callout"><h3>${esc(D.focusTitle)}</h3><p>${esc(D.focus)}</p></div>`);
 
   const R = c.roadmap;
-  sec('roadmap', 11, R.title, `${h1(R.title)}${lead(R.lead)}<ol class="road">${R.phases.map(([st, t, a], i) => `<li class="panel ${i ? '' : 'now'}"><span class="status s${i}">${esc(st)}</span><h3>${esc(t)}</h3>${list(a)}</li>`).join('')}</ol><p class="fine">${esc(R.note)}</p>`);
+  sec('roadmap', 11, R.title, `${h1(R.title)}${lead(R.lead)}<ol class="road">${R.phases.map(([q, st, t, a], i) => `<li class="panel ${i ? '' : 'now'}"><p class="phase-head"><b>${esc(q)}</b><span class="status s${i}">${esc(st)}</span></p><h3>${esc(t)}</h3>${list(a)}</li>`).join('')}</ol><p class="fine">${esc(R.note)}</p>`);
 
   const G = c.governance;
   sec('governance', 12, G.title, `${h1(G.title)}${lead(G.lead)}<div class="grid2 gov"><div class="panel"><span class="idx">01</span><h3>${esc(G.now[0])}</h3><p>${esc(G.now[1])}</p></div><div class="panel"><span class="idx">02 · DAO</span><h3>${esc(G.next[0])}</h3><p>${esc(G.next[1])}</p></div></div>

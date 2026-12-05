@@ -111,10 +111,10 @@ export const tr: Dict = {
   roadmap: {
     lead: 'Akıllı sözleşme temelinden küresel havalimanı ticaret altyapısına uzanan şeffaf yolculuğumuz.',
     phases: [
-      { status: 'Devam Ediyor', title: 'Aşama 1: Temel', items: ['Akıllı sözleşmenin tamamlanması', 'Güvenlik denetiminin başlatılması', 'Topluluk oluşturma ve whitelist', 'Web sitesi ve dokümantasyon yayını', 'Stratejik iş ortaklıklarının başlatılması'] },
-      { status: 'Yaklaşıyor', title: 'Aşama 2: Lansman', items: [`Halka açık ön satış — ${DATE}`, 'Token Generation Event (TGE)', 'PancakeSwap listelemesi', 'Staking platformu lansmanı', 'İlk havalimanı pilot programı'] },
-      { status: 'Planlandı', title: 'Aşama 3: Genişleme', items: ['Canlı havalimanı operasyonlarının başlaması', 'Tier-2 CEX listeleme başvuruları', 'Performans ve kullanıcı deneyimi iyileştirmeleri', 'B2B havalimanı iş ortaklıklarının genişlemesi', 'Mobil uygulama beta sürümü'] },
-      { status: 'Vizyon', title: 'Aşama 4: Küresel', items: ['İkinci lokasyon pilotu (uluslararası)', 'Tier-1 CEX listeleme hazırlığı', 'Yönetişimin merkeziyetsizleşmesi (DAO)', 'Zincirler arası köprü kurulumu', '50+ havalimanı ağı hedefi'] },
+      { when: '1. Çeyrek 2027', status: 'Devam Ediyor', title: 'Aşama 1: Temel ve Ön Satış', items: ['Akıllı sözleşmenin tamamlanması', 'Güvenlik denetiminin başlatılması', 'Topluluk oluşturma ve whitelist', `Halka açık ön satış — ${DATE}`, 'Token Generation Event (TGE)'] },
+      { when: '2. Çeyrek 2027', status: 'Yaklaşıyor', title: 'Aşama 2: Lansman', items: ['PancakeSwap listelemesi', 'Staking platformu lansmanı', 'Stratejik iş ortaklıklarının başlatılması', 'İlk havalimanı pilot programı'] },
+      { when: '3. Çeyrek 2027', status: 'Planlandı', title: 'Aşama 3: Genişleme', items: ['Canlı havalimanı operasyonlarının başlaması', 'Tier-2 CEX listeleme başvuruları', 'Performans ve kullanıcı deneyimi iyileştirmeleri', 'B2B havalimanı iş ortaklıklarının genişlemesi', 'Mobil uygulama beta sürümü'] },
+      { when: '4. Çeyrek 2027', status: 'Vizyon', title: 'Aşama 4: Küresel', items: ['İkinci lokasyon pilotu (uluslararası)', 'Tier-1 CEX listeleme hazırlığı', 'Yönetişimin merkeziyetsizleşmesi (DAO)', 'Zincirler arası köprü kurulumu', '50+ havalimanı ağı hedefi'] },
     ],
     note: 'Yol haritası süreleri mevcut planlamaya dayalı tahminlerdir; piyasa koşullarına ve iş ortaklığı görüşmelerine göre değişebilir.',
     title: ['Geliştirme', 'Yol Haritası'],
@@ -169,7 +169,7 @@ export const tr: Dict = {
       { q: 'Hangi cüzdanlar destekleniyor?', a: 'BSC uyumlu tüm cüzdanlar desteklenir: MetaMask, Trust Wallet, Binance Wallet ve WalletConnect v2 uyumlu tüm cüzdanlar. BNB Smart Chain (BSC) ağına bağlı olduğunuzdan emin olun.' },
       { q: 'Hangi para birimleri kabul ediliyor?', a: "Ön satışta BNB, USDT (BEP-20) ve USDC (BEP-20) kabul edilir. Cüzdan başına minimum alım $50, maksimum $5,000'dır." },
       { q: 'Tokenlerimi ne zaman alırım?', a: "%25'i TGE'de (Token Generation Event) hemen açılır. Kalan %75, değiştirilemez akıllı sözleşmeyle 4 ay boyunca doğrusal olarak (aylık ~%18.75) açılır." },
-      { q: 'Akıllı sözleşme denetlendi mi?', a: "Güvenlik denetimi 2026'nın 2. çeyreğinde başlatıldı ve CEX listelemesinden önce tamamlanacak. Tüm sözleşmeler OpenZeppelin'in denetlenmiş kütüphanelerini, ReentrancyGuard korumasını ve çoklu imzalı hazine kontrolünü (3/5) kullanır." },
+      { q: 'Akıllı sözleşme denetlendi mi?', a: "Güvenlik denetimi 2027'nin 1. çeyreğinde başlatılıyor ve CEX listelemesinden önce tamamlanacak. Tüm sözleşmeler OpenZeppelin'in denetlenmiş kütüphanelerini, ReentrancyGuard korumasını ve çoklu imzalı hazine kontrolünü (3/5) kullanır." },
       { q: 'Satılmayan tokenlere ne olur?', a: "Satılmayan tüm ön satış tokenleri TGE'de kalıcı olarak yakılır. Bu, akıllı sözleşmeyle güvence altına alınmış deflasyonist bir mekanizmadır; elle müdahale mümkün değildir." },
       { q: 'Toplam arz nedir?', a: 'Toplam arz tam olarak 1,000,000,000 AIRP\'dir ve kalıcı olarak sabittir. Dağıtımdan sonra mint fonksiyonu yoktur, gizli enflasyon yoktur ve sahiplik çoklu imza yönetişimiyle kontrol edilir.' },
       { q: 'Gelişmelerden nasıl haberdar olurum?', a: "Bizi X (@airpglobal) üzerinden takip edin ve Telegram kanalına katılın. Akıllı sözleşme adresi dahil tüm duyurular yalnızca resmi kanallardan yayımlanacaktır." },

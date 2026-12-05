@@ -279,3 +279,6 @@ ul.risks li::before { content: counter(r, decimal-leading-zero); font-family: va
 :lang(ko) .kicker, :lang(ko) h2, :lang(ko) dt, :lang(ko) thead th { font-family: var(--sans); font-weight: 500; }
 :lang(ru) .cover .title { font-size: 36pt; max-width: 120mm; }
 :lang(tr) .cover .title { max-width: 128mm; }
+.phase-head { display: flex; justify-content: space-between; align-items: center; }
+.phase-head b { font-family: var(--mono); font-weight: 500; font-size: 11pt; letter-spacing: -.01em; color: var(--chrome); }
+:lang(ko) .phase-head b { font-family: var(--sans); }

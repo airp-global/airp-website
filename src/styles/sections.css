@@ -261,3 +261,7 @@ body:has(.flightplan) .page::before { background: linear-gradient(rgba(3, 4, 9, 
 :lang(ru) .display em, :lang(ko) .display em { font-family: var(--sans); font-style: normal; font-weight: inherit; letter-spacing: inherit; }
 :lang(ko) .label, :lang(ko) .chapter, :lang(ko) .stats dt, :lang(ko) .num, :lang(ko) .status, :lang(ko) th[scope=col], :lang(ko) .soon-badge { letter-spacing: .04em; }
 :lang(ru) .display, :lang(ko) .display { text-wrap: balance; }
+
+/* roadmap: the quarter leads, the status sits beside it */
+.phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.phase-head .when { font: 500 clamp(1.05rem, 1rem + .3vw, 1.25rem)/1.2 var(--mono); color: var(--chrome); letter-spacing: -.01em; }

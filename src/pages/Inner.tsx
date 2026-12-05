@@ -28,7 +28,7 @@ export function Roadmap() {
   return (
     <div className="page">
       <Heading as="h1" lines={<HL h={R.title} />} lead={R.lead} />
-      <ol className="phases">{R.phases.map((p, i) => <Glass as="li" key={i}><span className={`status s${i}`}>{p.status}</span><h2>{p.title}</h2><ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul></Glass>)}</ol>
+      <ol className="phases">{R.phases.map((p, i) => <Glass as="li" key={i}><p className="phase-head"><span className="when">{p.when}</span><span className={`status s${i}`}>{p.status}</span></p><h2>{p.title}</h2><ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul></Glass>)}</ol>
       <p className="note">{R.note}</p>
     </div>
   );
