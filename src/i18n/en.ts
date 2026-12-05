@@ -54,7 +54,7 @@ export const en = {
     ...PRESALE,
     title: ['$AIRP', 'Presale'] as H, detailsTitle: 'Presale Details', howTitle: 'How to Participate',
     widget: {
-      presalePrice: 'Presale Price', listingPrice: 'Listing Price', sold: 'Sold', soldLabel: 'Tokens sold', status: 'Status: Upcoming', target: 'Target: $750,000',
+      presalePrice: 'Presale Price', listingPrice: 'Listing Price', sold: 'Sold', soldLabel: 'Tokens sold', statusLabel: 'Status', phases: ['Upcoming', 'Live', 'Ended'], raised: 'Raised', onChain: 'Live on-chain data', awaiting: 'Live figures start when the contract is published', approve: 'Step 1 of 2: approve USDT', approveText: 'Confirm the USDT approval in your wallet. The purchase follows right after.', viewTx: 'View on BscScan', bnbPrice: 'BNB price (Chainlink)', target: 'Target: $750,000',
       connectPrompt: 'Connect your wallet to participate', network: 'Make sure you are on BNB Smart Chain network', chain: 'BNB Smart Chain', disconnect: 'Disconnect',
       payToken: 'Payment token', amountIn: 'Amount in', youPay: 'You pay', youReceive: 'You receive', buy: 'Buy $AIRP',
       pending: 'Transaction pending...', confirm: 'Please confirm in your wallet', success: 'Purchase Successful!',
@@ -77,7 +77,7 @@ export const en = {
     connectFailed: 'Connection failed: ', enterAmount: 'Please enter an amount.',
     notStarted: `Presale has not started yet.\n\nLaunch: ${PRESALE_DATETIME}`,
     noContract: 'Presale contract not yet deployed.\n\nContract address will be published at TGE via airpglobal.com',
-    stableLater: 'USDT/USDC purchase will be enabled at TGE with deployed contract.', txFailed: 'Transaction failed: ',
+    limits: 'The amount must be between $50 and $5,000.', noPrice: 'The live BNB price is not available right now. Please try again in a moment.', ended: 'The presale has ended.', txFailed: 'Transaction failed: ',
   },
 };
 

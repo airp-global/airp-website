@@ -46,7 +46,7 @@ export default {
     title: 'Çözüm Mimarisi',
     lead: 'Dört katman, tek protokol. AIRP ödemeyi, sadakati ve mutabakatı tek bir zincir üstü altyapıda birleştirir.',
     layers: [
-      ['Ödeme Altyapısı', 'İşlem katmanı', 'Havalimanı işletmelerinde 3 saniyenin altında zincir üstü işlem. AIRP, BNB, USDT ve USDC kabul edilir.'],
+      ['Ödeme Altyapısı', 'İşlem katmanı', 'Havalimanı işletmelerinde 3 saniyenin altında zincir üstü işlem. AIRP, BNB, USDT kabul edilir.'],
       ['Ödül Katmanı', 'Teşvik katmanı', 'Programlanabilir sadakat ödülleri, işlem onaylandığı anda akıllı sözleşme ile dağıtılır.'],
       ['Mutabakat Motoru', 'Uzlaştırma katmanı', 'Gerçek zamanlı zincir üstü mutabakat: 2–5 günlük banka takası yerine aynı blokta kesinlik.'],
       ['Kullanıcı Cüzdanı', 'Arayüz katmanı', 'Tüm entegre işletmelerdeki bakiye, ödül ve işlem geçmişi tek bir panelde.'],
@@ -97,13 +97,13 @@ export default {
     rows: [
       ['Ağ', 'BSC (BEP-20)'], ['Başlangıç', '1 Ocak 2027 · 00:00 UTC+3'], ['Süre', '30 gün ya da tahsis tükenene kadar'],
       ['Tahsis', '150,000,000 AIRP (arzın %15’i)'], ['Ön satış fiyatı', '$0.005'], ['Listeleme fiyatı', '$0.008 (PancakeSwap)'],
-      ['Hedef', '$750,000'], ['Minimum / maksimum', 'Cüzdan başına $50 / $5,000'], ['Kabul edilenler', 'BNB · USDT (BEP-20) · USDC (BEP-20)'],
+      ['Hedef', '$750,000'], ['Minimum / maksimum', 'Cüzdan başına $50 / $5,000'], ['Kabul edilenler', 'BNB · USDT (BEP-20)'],
       ['Token teslimi', 'TGE’de %25 + 4 ayda doğrusal %75'], ['Satılmayan tokenler', 'TGE’de kalıcı olarak yakılır'],
     ],
     stepsTitle: 'Nasıl katılınır',
     steps: [
       ['Cüzdanını bağla', 'BNB Smart Chain üzerinde MetaMask, Trust Wallet ya da herhangi bir WalletConnect v2 cüzdanı.'],
-      ['Ödeme yöntemini seç', 'BNB, USDT ya da USDC. $50 ile $5,000 arasında bir tutar gir.'],
+      ['Ödeme yöntemini seç', 'BNB ya da USDT. $50 ile $5,000 arasında bir tutar gir.'],
       ['İşlemi onayla', 'Cüzdanında onayla. Tokenler otomatik olarak vesting sözleşmesine kilitlenir.'],
       ['TGE’de talep et', 'TGE’de %25 açılır. Kalan %75 dört ay boyunca aylık olarak açılır.'],
     ],

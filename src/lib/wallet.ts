@@ -1,9 +1,10 @@
-/** Wallet logic ported from the old /presale/ page. Behaviour is unchanged. */
+/** Wallet connection and the two purchase paths (BNB, USDT). Figures come from ./chain. */
 import { PRESALE_START } from '../content/site';
 import { t } from '../i18n';
+import { AIRP_PRICE_USD, liveStore, MAX_USD, MIN_USD, pad, PRESALE_CONTRACT, readPresale, refreshPrice, SEL, toWei, USDT, ZERO } from './chain';
 
-export type Token = 'BNB' | 'USDT' | 'USDC';
-export type Panel = 'not-connected' | 'connected' | 'tx-pending' | 'tx-success';
+export type Token = 'BNB' | 'USDT';
+export type Panel = 'not-connected' | 'connected' | 'tx-approve' | 'tx-pending' | 'tx-success';
 type Eip1193 = {
   request(a: { method: string; params?: unknown[] }): Promise<any>;
   on?(e: string, cb: (v: any) => void): void;
@@ -11,11 +12,6 @@ type Eip1193 = {
 declare global { interface Window { ethereum?: Eip1193 } }
 
 const BSC_CHAIN_ID = '0x38';
-export const BNB_PRICE_USD = 600; // Fallback price — replace with Chainlink at TGE
-export const AIRP_PRICE_USD = 0.005;
-const ZERO = '0x0000000000000000000000000000000000000000';
-// UPDATE AFTER DEPLOY. While this is zero, buying is blocked.
-const PRESALE_CONTRACT: string = ZERO;
 
 const BSC_PARAMS = {
   chainId: BSC_CHAIN_ID,
@@ -98,36 +94,69 @@ export async function autoReconnect() {
   } catch { /* wallet locked or unavailable */ }
 }
 
+/** What the buyer pays and receives, in USD terms; BNB is valued at the live Chainlink price. */
+function usdOf(amt: number, token: Token) {
+  if (token === 'USDT') return amt;
+  const p = liveStore.get().bnbUsd;
+  return p ? amt * p : null;
+}
+const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { maximumFractionDigits: d });
+
 export function preview(amount: string, token: Token) {
   const amt = parseFloat(amount) || 0;
   if (!amt) return { pay: '—', receive: '—' };
-  const usd = token === 'BNB' ? amt * BNB_PRICE_USD : amt;
+  const usd = usdOf(amt, token);
+  if (usd === null) return { pay: `${amt} BNB`, receive: '…' };
   return {
-    pay: token === 'BNB' ? `${amt} BNB ≈ $${usd.toFixed(2)}` : `${amt} ${token}`,
-    receive: (usd / AIRP_PRICE_USD).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' AIRP',
+    pay: token === 'BNB' ? `${amt} BNB ≈ $${fmt(usd, 2)}` : `${fmt(amt, 2)} USDT`,
+    receive: fmt(usd / AIRP_PRICE_USD) + ' AIRP',
   };
 }
 
+/** Waits until a transaction is mined; throws if it reverted. */
+async function mined(hash: string) {
+  for (let i = 0; i < 90; i++) {
+    const r = await window.ethereum!.request({ method: 'eth_getTransactionReceipt', params: [hash] });
+    if (r) { if (r.status !== '0x1') throw new Error('reverted'); return; }
+    await new Promise((res) => setTimeout(res, 2000));
+  }
+  throw new Error('timeout');
+}
+const send = (to: string, data: string, value?: string): Promise<string> =>
+  window.ethereum!.request({ method: 'eth_sendTransaction', params: [{ from: state.address, to, data, ...(value ? { value } : {}) }] });
+
 export async function buyTokens(amount: string, token: Token) {
-  const amt = parseFloat(amount);
-  if (!amt || amt <= 0) return alert(t().wallet.enterAmount);
-  if (Date.now() < Date.parse(PRESALE_START)) return alert(t().wallet.notStarted);
-  if (PRESALE_CONTRACT === ZERO) return alert(t().wallet.noContract);
+  const W = t().wallet, amt = parseFloat(amount);
+  if (!amt || amt <= 0) return alert(W.enterAmount);
+  if (Date.now() < Date.parse(PRESALE_START)) return alert(W.notStarted);
+  if (PRESALE_CONTRACT === ZERO) return alert(W.noContract);
+  if (liveStore.get().phase === 'ended') return alert(W.ended);
+  if (token === 'BNB') await refreshPrice();
+  const usd = usdOf(amt, token);
+  if (usd === null) return alert(W.noPrice);
+  if (usd < MIN_USD || usd > MAX_USD) return alert(W.limits);
 
   set({ panel: 'tx-pending' });
   try {
-    if (token !== 'BNB') {
-      alert(t().wallet.stableLater);
-      return set({ panel: 'connected' });
+    let hash: string;
+    if (token === 'BNB') {
+      hash = await send(PRESALE_CONTRACT, SEL.buyWithBNB, '0x' + toWei(amt).toString(16));
+    } else {
+      // USDT needs an allowance first: approve exactly this amount, wait for it, then buy
+      const wei = toWei(amt);
+      const allowance = BigInt(await window.ethereum!.request({ method: 'eth_call', params: [{ to: USDT, data: SEL.allowance + pad(state.address!) + pad(PRESALE_CONTRACT) }, 'latest'] }));
+      if (allowance < wei) {
+        set({ panel: 'tx-approve' });
+        await mined(await send(USDT, SEL.approve + pad(PRESALE_CONTRACT) + pad(wei)));
+        set({ panel: 'tx-pending' });
+      }
+      hash = await send(PRESALE_CONTRACT, SEL.buyWithUSDT + pad(wei));
     }
-    const value = '0x' + BigInt(Math.round(amt * 1e18)).toString(16);
-    const hash: string = await window.ethereum!.request({
-      method: 'eth_sendTransaction',
-      params: [{ from: state.address, to: PRESALE_CONTRACT, value, gas: '0x30D40' }],
-    });
-    set({ panel: 'tx-success', txHash: 'TX: ' + hash.slice(0, 10) + '...' + hash.slice(-6) });
+    await mined(hash);
+    set({ panel: 'tx-success', txHash: hash });
+    readPresale(); // the purchase shows in the sold figures at once
   } catch (err: any) {
     set({ panel: 'connected' });
-    if (err.code !== 4001) alert(t().wallet.txFailed + (err.message || err));
+    if (err.code !== 4001) alert(W.txFailed + (err.message || err));
   }
 }

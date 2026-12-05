@@ -57,7 +57,7 @@ export const INTEGRATIONS = {
 };
 
 export const LAYERS = [
-  { title: 'Payment Rail', text: 'Sub-3s on-chain transactions across airport merchants. AIRP, BNB, USDT, USDC accepted.' },
+  { title: 'Payment Rail', text: 'Sub-3s on-chain transactions across airport merchants. AIRP, BNB, USDT accepted.' },
   { title: 'Rewards Layer', text: 'Programmable loyalty rewards distributed instantly at transaction confirmation via smart contract.' },
   { title: 'Settlement Engine', text: 'Real-time on-chain merchant settlement. Same-block finality vs 2-5 day bank clearing.' },
   { title: 'User Wallet', text: 'Unified dashboard: balances, rewards, and transaction history across all integrated merchants.' },

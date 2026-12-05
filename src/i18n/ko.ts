@@ -58,7 +58,7 @@ export const ko: Dict = {
       rows: ['공항 당국', '결제 게이트웨이', '가맹점 SDK'],
     },
     layers: [
-      { title: '결제 레일', text: '공항 가맹점 전반에서 3초 미만의 온체인 거래. AIRP, BNB, USDT, USDC 사용 가능.' },
+      { title: '결제 레일', text: '공항 가맹점 전반에서 3초 미만의 온체인 거래. AIRP, BNB, USDT 사용 가능.' },
       { title: '리워드 레이어', text: '거래 확정 즉시 스마트 컨트랙트로 지급되는 프로그래머블 로열티 리워드.' },
       { title: '정산 엔진', text: '실시간 온체인 가맹점 정산. 2~5일 은행 청산 대신 동일 블록 내 완결성.' },
       { title: '사용자 지갑', text: '통합 대시보드: 모든 연동 가맹점의 잔액, 리워드, 거래 내역.' },
@@ -124,13 +124,13 @@ export const ko: Dict = {
     lead: '토큰당 $0.005로 일찍 참여하세요. 총 공급량의 15%로 한정.',
     details: [
       ['네트워크', 'BSC (BEP-20)'], ['배분', '150,000,000 AIRP (공급량의 15%)'], ['기간', `${DATE}부터 30일`],
-      ['최소 구매', '$50'], ['최대 구매', '$5,000'], ['결제 수단', 'BNB · USDT (BSC) · USDC (BSC)'],
+      ['최소 구매', '$50'], ['최대 구매', '$5,000'], ['결제 수단', 'BNB · USDT (BSC)'],
       ['토큰 지급', 'TGE 25% + 4개월간 75%'], ['미판매 토큰', '영구 소각'],
       ['프리세일 가격', '$0.005'], ['상장 가격', '$0.008'],
     ],
     steps: [
       ['지갑 연결', 'BNB Smart Chain 네트워크에서 MetaMask 또는 Trust Wallet을 사용하세요.'],
-      ['결제 수단 선택', 'BNB, USDT 또는 USDC를 선택하고 금액을 입력하세요 (최소 $50 — 최대 $5,000).'],
+      ['결제 수단 선택', 'BNB 또는 USDT를 선택하고 금액을 입력하세요 (최소 $50 — 최대 $5,000).'],
       ['거래 승인', '지갑에서 승인하세요. 토큰은 베스팅 컨트랙트에 자동으로 잠깁니다.'],
       ['TGE 시 수령', 'TGE 시 25%가 해제됩니다. 나머지 75%는 4개월간 매월 지급됩니다.'],
     ],
@@ -138,7 +138,7 @@ export const ko: Dict = {
     contractNote: `프리세일 컨트랙트 주소는 출시 시점에 airpglobal.com을 통해서만 공개됩니다. ${DATE} 이전에는 송금하지 마세요.`,
     title: ['$AIRP', '프리세일'], detailsTitle: '프리세일 상세', howTitle: '참여 방법',
     widget: {
-      presalePrice: '프리세일 가격', listingPrice: '상장 가격', sold: '판매량', soldLabel: '판매된 토큰', status: '상태: 예정', target: '목표: $750,000',
+      presalePrice: '프리세일 가격', listingPrice: '상장 가격', sold: '판매량', soldLabel: '판매된 토큰', statusLabel: '상태', phases: ['예정', '진행 중', '종료'], raised: '모금액', onChain: '실시간 온체인 데이터', awaiting: '컨트랙트가 공개되면 실시간 데이터가 표시됩니다', approve: '1/2단계: USDT 승인', approveText: '지갑에서 USDT 사용 승인을 확인하세요. 바로 이어서 구매가 진행됩니다.', viewTx: 'BscScan에서 보기', bnbPrice: 'BNB 가격 (Chainlink)', target: '목표: $750,000',
       connectPrompt: '참여하려면 지갑을 연결하세요', network: 'BNB Smart Chain 네트워크인지 확인하세요', chain: 'BNB Smart Chain', disconnect: '연결 해제',
       payToken: '결제 토큰', amountIn: '금액', youPay: '지불 금액', youReceive: '받을 수량', buy: '$AIRP 구매',
       pending: '거래 처리 중...', confirm: '지갑에서 승인해 주세요', success: '구매 완료!',
@@ -167,7 +167,7 @@ export const ko: Dict = {
       { q: '프리세일은 언제인가요?', a: `퍼블릭 프리세일은 ${DT}에 시작됩니다. 30일간 또는 150,000,000 AIRP 배분이 모두 판매될 때까지 진행됩니다. 알림을 받으려면 텔레그램 채널에 참여하세요.` },
       { q: '프리세일 가격은 얼마인가요?', a: '프리세일 가격은 AIRP당 $0.005입니다. PancakeSwap 공개 상장 가격은 $0.008입니다.' },
       { q: '어떤 지갑을 지원하나요?', a: 'BSC 호환 지갑을 모두 지원합니다: MetaMask, Trust Wallet, Binance Wallet 및 WalletConnect v2 호환 지갑. BNB Smart Chain(BSC) 네트워크에 연결되어 있는지 확인하세요.' },
-      { q: '어떤 통화로 결제할 수 있나요?', a: '프리세일은 BNB, USDT(BEP-20), USDC(BEP-20)로 참여할 수 있습니다. 지갑당 최소 구매액은 $50, 최대 구매액은 $5,000입니다.' },
+      { q: '어떤 통화로 결제할 수 있나요?', a: '프리세일은 BNB, USDT(BEP-20)로 참여할 수 있습니다. 지갑당 최소 구매액은 $50, 최대 구매액은 $5,000입니다.' },
       { q: '토큰은 언제 받나요?', a: 'TGE(토큰 생성 이벤트) 시 25%가 즉시 해제됩니다. 나머지 75%는 변경 불가능한 스마트 컨트랙트에 따라 4개월간 선형으로(매월 약 18.75%) 해제됩니다.' },
       { q: '스마트 컨트랙트는 감사를 받았나요?', a: '보안 감사는 2027년 1분기에 착수되며 CEX 상장 전에 완료됩니다. 모든 컨트랙트는 감사를 거친 OpenZeppelin 라이브러리, ReentrancyGuard 보호, 멀티시그 트레저리 관리(3/5)를 사용합니다.' },
       { q: '판매되지 않은 토큰은 어떻게 되나요?', a: '판매되지 않은 프리세일 토큰은 TGE 시 모두 영구 소각됩니다. 스마트 컨트랙트로 강제되는 디플레이션 메커니즘이며 수동 개입은 불가능합니다.' },
@@ -185,6 +185,6 @@ export const ko: Dict = {
     connectFailed: '연결 실패: ', enterAmount: '금액을 입력하세요.',
     notStarted: `프리세일이 아직 시작되지 않았습니다.\n\n시작: ${DT}`,
     noContract: '프리세일 컨트랙트가 아직 배포되지 않았습니다.\n\n컨트랙트 주소는 TGE 시 airpglobal.com을 통해 공개됩니다.',
-    stableLater: 'USDT/USDC 구매는 컨트랙트 배포 후 TGE 시 활성화됩니다.', txFailed: '거래 실패: ',
+    limits: '금액은 $50에서 $5,000 사이여야 합니다.', noPrice: '현재 실시간 BNB 가격을 가져올 수 없습니다. 잠시 후 다시 시도하세요.', ended: '프리세일이 종료되었습니다.', txFailed: '거래 실패: ',
   },
 };

@@ -265,3 +265,16 @@ body:has(.flightplan) .page::before { background: linear-gradient(rgba(3, 4, 9, 
 /* roadmap: the quarter leads, the status sits beside it */
 .phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .phase-head .when { font: 500 clamp(1.05rem, 1rem + .3vw, 1.25rem)/1.2 var(--mono); color: var(--chrome); letter-spacing: -.01em; }
+/* presale widget: live figures */
+.sold .sold-pct { font: 500 1.05rem/1 var(--mono); color: var(--gold); }
+.sold .phase { display: inline-flex; align-items: center; gap: 8px; }
+.sold .phase i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.sold .phase.live i { background: var(--gold); box-shadow: 0 0 0 0 rgba(232, 201, 138, .6); animation: soon-pulse 2.4s ease-out infinite; }
+.sold .phase.ended i { background: #5d677a; }
+.sold .src, .sold .rate { font-size: .8rem; color: var(--muted); }
+.sold .src { text-align: right; }
+.widget .panel a code { color: var(--chrome); }
+@media (prefers-reduced-motion: reduce) { .sold .phase.live i { animation: none; } }
+.sold .phase { white-space: nowrap; }
+.sold div:has(> .phase) { flex-wrap: wrap; row-gap: 4px; }
+.sold .src { flex: 1 1 170px; }

@@ -48,7 +48,7 @@ export default {
     title: 'Solution Architecture',
     lead: 'Four layers. One protocol. AIRP unifies payment, loyalty and settlement into a single on-chain infrastructure.',
     layers: [
-      ['Payment Rail', 'Transaction layer', 'Sub-3-second on-chain transactions across airport merchants. AIRP, BNB, USDT and USDC accepted.'],
+      ['Payment Rail', 'Transaction layer', 'Sub-3-second on-chain transactions across airport merchants. AIRP, BNB, USDT accepted.'],
       ['Rewards Layer', 'Incentive layer', 'Programmable loyalty rewards distributed instantly at transaction confirmation by smart contract.'],
       ['Settlement Engine', 'Reconciliation layer', 'Real-time on-chain merchant settlement: same-block finality instead of 2–5 day bank clearing.'],
       ['User Wallet', 'Interface layer', 'One dashboard for balances, rewards and transaction history across every integrated merchant.'],
@@ -99,13 +99,13 @@ export default {
     rows: [
       ['Network', 'BSC (BEP-20)'], ['Start', 'January 1, 2027 · 00:00 UTC+3'], ['Duration', '30 days, or until the allocation is sold out'],
       ['Allocation', '150,000,000 AIRP (15% of supply)'], ['Presale price', '$0.005'], ['Listing price', '$0.008 (PancakeSwap)'],
-      ['Target raise', '$750,000'], ['Minimum / maximum', '$50 / $5,000 per wallet'], ['Accepted', 'BNB · USDT (BEP-20) · USDC (BEP-20)'],
+      ['Target raise', '$750,000'], ['Minimum / maximum', '$50 / $5,000 per wallet'], ['Accepted', 'BNB · USDT (BEP-20)'],
       ['Token delivery', '25% at TGE + 75% linear over 4 months'], ['Unsold tokens', 'Burned permanently at TGE'],
     ],
     stepsTitle: 'How to participate',
     steps: [
       ['Connect your wallet', 'MetaMask, Trust Wallet or any WalletConnect v2 wallet on BNB Smart Chain.'],
-      ['Choose payment', 'BNB, USDT or USDC. Enter an amount between $50 and $5,000.'],
+      ['Choose payment', 'BNB or USDT. Enter an amount between $50 and $5,000.'],
       ['Confirm the transaction', 'Approve it in your wallet. Tokens are locked in the vesting contract automatically.'],
       ['Claim at TGE', '25% unlocks at TGE. The remaining 75% vests monthly over 4 months.'],
     ],

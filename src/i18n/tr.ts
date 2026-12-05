@@ -58,7 +58,7 @@ export const tr: Dict = {
       rows: ['Havalimanı otoriteleri', 'Ödeme ağ geçitleri', 'Üye işyeri SDK\'sı'],
     },
     layers: [
-      { title: 'Ödeme Katmanı', text: 'Havalimanı işyerlerinde 3 saniyenin altında zincir üstü işlemler. AIRP, BNB, USDT, USDC kabul edilir.' },
+      { title: 'Ödeme Katmanı', text: 'Havalimanı işyerlerinde 3 saniyenin altında zincir üstü işlemler. AIRP, BNB, USDT kabul edilir.' },
       { title: 'Ödül Katmanı', text: 'İşlem onaylandığı anda akıllı sözleşmeyle dağıtılan programlanabilir sadakat ödülleri.' },
       { title: 'Mutabakat Motoru', text: 'Gerçek zamanlı zincir üstü işyeri mutabakatı. 2-5 günlük banka takası yerine aynı blokta kesinlik.' },
       { title: 'Kullanıcı Cüzdanı', text: 'Birleşik panel: entegre tüm işyerlerinde bakiyeler, ödüller ve işlem geçmişi.' },
@@ -124,13 +124,13 @@ export const tr: Dict = {
     lead: "Token başı $0.005 fiyattan erken katılın. Toplam arzın %15'i ile sınırlı.",
     details: [
       ['Ağ', 'BSC (BEP-20)'], ['Tahsis', '150,000,000 AIRP (arzın %15\'i)'], ['Süre', `${DATE} tarihinden itibaren 30 gün`],
-      ['Minimum Alım', '$50'], ['Maksimum Alım', '$5,000'], ['Kabul Edilenler', 'BNB · USDT (BSC) · USDC (BSC)'],
+      ['Minimum Alım', '$50'], ['Maksimum Alım', '$5,000'], ['Kabul Edilenler', 'BNB · USDT (BSC)'],
       ['Token Teslimi', "TGE'de %25 + 4 ayda %75"], ['Satılmayan Tokenler', 'Kalıcı olarak yakılır'],
       ['Ön Satış Fiyatı', '$0.005'], ['Listeleme Fiyatı', '$0.008'],
     ],
     steps: [
       ['Cüzdanınızı Bağlayın', 'BNB Smart Chain ağında MetaMask veya Trust Wallet kullanın.'],
-      ['Ödeme Seçin', 'BNB, USDT veya USDC seçin. Tutarı girin (min $50 — maks $5,000).'],
+      ['Ödeme Seçin', 'BNB veya USDT seçin. Tutarı girin (min $50 — maks $5,000).'],
       ['İşlemi Onaylayın', 'Cüzdanınızda onaylayın. Tokenler otomatik olarak vesting sözleşmesinde kilitlenir.'],
       ["TGE'de Talep Edin", "%25 TGE'de açılır. Kalan %75 4 ay boyunca aylık olarak açılır."],
     ],
@@ -138,7 +138,7 @@ export const tr: Dict = {
     contractNote: `Ön satış sözleşme adresi lansmanda yalnızca airpglobal.com üzerinden yayımlanacak. ${DATE} tarihinden önce para göndermeyin.`,
     title: ['$AIRP', 'Ön Satışı'], detailsTitle: 'Ön Satış Detayları', howTitle: 'Nasıl Katılırım',
     widget: {
-      presalePrice: 'Ön Satış Fiyatı', listingPrice: 'Listeleme Fiyatı', sold: 'Satılan', soldLabel: 'Satılan token', status: 'Durum: Yaklaşıyor', target: 'Hedef: $750,000',
+      presalePrice: 'Ön Satış Fiyatı', listingPrice: 'Listeleme Fiyatı', sold: 'Satılan', soldLabel: 'Satılan token', statusLabel: 'Durum', phases: ['Yaklaşıyor', 'Canlı', 'Sona erdi'], raised: 'Toplanan', onChain: 'Canlı zincir üstü veri', awaiting: 'Canlı veriler sözleşme yayımlanınca başlar', approve: 'Adım 1/2: USDT onayı', approveText: 'Cüzdanınızda USDT harcama onayını verin. Satın alma hemen ardından gelir.', viewTx: "BscScan'de görüntüle", bnbPrice: 'BNB fiyatı (Chainlink)', target: 'Hedef: $750,000',
       connectPrompt: 'Katılmak için cüzdanınızı bağlayın', network: 'BNB Smart Chain ağında olduğunuzdan emin olun', chain: 'BNB Smart Chain', disconnect: 'Bağlantıyı kes',
       payToken: 'Ödeme tokeni', amountIn: 'Tutar:', youPay: 'Ödeyeceğiniz', youReceive: 'Alacağınız', buy: '$AIRP Al',
       pending: 'İşlem bekleniyor...', confirm: 'Lütfen cüzdanınızda onaylayın', success: 'Satın Alma Başarılı!',
@@ -167,7 +167,7 @@ export const tr: Dict = {
       { q: 'Ön satış ne zaman?', a: `Halka açık ön satış ${DT} tarihinde başlar. 30 gün boyunca ya da 150,000,000 AIRP tahsisi tükenene kadar sürer. Haberdar olmak için Telegram kanalına katılın.` },
       { q: 'Ön satış fiyatı nedir?', a: "Ön satış fiyatı AIRP başına $0.005'tir. PancakeSwap'taki halka açık listeleme fiyatı $0.008 olacaktır." },
       { q: 'Hangi cüzdanlar destekleniyor?', a: 'BSC uyumlu tüm cüzdanlar desteklenir: MetaMask, Trust Wallet, Binance Wallet ve WalletConnect v2 uyumlu tüm cüzdanlar. BNB Smart Chain (BSC) ağına bağlı olduğunuzdan emin olun.' },
-      { q: 'Hangi para birimleri kabul ediliyor?', a: "Ön satışta BNB, USDT (BEP-20) ve USDC (BEP-20) kabul edilir. Cüzdan başına minimum alım $50, maksimum $5,000'dır." },
+      { q: 'Hangi para birimleri kabul ediliyor?', a: "Ön satışta BNB ve USDT (BEP-20) kabul edilir. Cüzdan başına minimum alım $50, maksimum $5,000'dır." },
       { q: 'Tokenlerimi ne zaman alırım?', a: "%25'i TGE'de (Token Generation Event) hemen açılır. Kalan %75, değiştirilemez akıllı sözleşmeyle 4 ay boyunca doğrusal olarak (aylık ~%18.75) açılır." },
       { q: 'Akıllı sözleşme denetlendi mi?', a: "Güvenlik denetimi 2027'nin 1. çeyreğinde başlatılıyor ve CEX listelemesinden önce tamamlanacak. Tüm sözleşmeler OpenZeppelin'in denetlenmiş kütüphanelerini, ReentrancyGuard korumasını ve çoklu imzalı hazine kontrolünü (3/5) kullanır." },
       { q: 'Satılmayan tokenlere ne olur?', a: "Satılmayan tüm ön satış tokenleri TGE'de kalıcı olarak yakılır. Bu, akıllı sözleşmeyle güvence altına alınmış deflasyonist bir mekanizmadır; elle müdahale mümkün değildir." },
@@ -185,6 +185,6 @@ export const tr: Dict = {
     connectFailed: 'Bağlantı başarısız: ', enterAmount: 'Lütfen bir tutar girin.',
     notStarted: `Ön satış henüz başlamadı.\n\nBaşlangıç: ${DT}`,
     noContract: "Ön satış sözleşmesi henüz yayımlanmadı.\n\nSözleşme adresi TGE'de airpglobal.com üzerinden yayımlanacak.",
-    stableLater: "USDT/USDC ile alım, sözleşme yayımlandığında TGE'de açılacak.", txFailed: 'İşlem başarısız: ',
+    limits: 'Tutar $50 ile $5,000 arasında olmalıdır.', noPrice: 'Canlı BNB fiyatı şu anda alınamıyor. Lütfen biraz sonra tekrar deneyin.', ended: 'Ön satış sona erdi.', txFailed: 'İşlem başarısız: ',
   },
 };
