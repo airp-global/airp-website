@@ -6,9 +6,12 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
 import App from './App';
+import { setLang, splitLang } from './i18n';
 import { normalize } from './lib/router';
 
 const el = document.getElementById('root')!;
-const app = <App path={normalize(location.pathname)} />;
+const [lang, rest] = splitLang(location.pathname);
+setLang(lang);
+const app = <App path={normalize(rest)} />;
 if (el.firstElementChild) hydrateRoot(el, app);
 else createRoot(el).render(app);

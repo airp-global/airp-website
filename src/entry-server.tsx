@@ -1,4 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
-export { META, OG_DESCRIPTION } from './content/site';
-export const render = (path: string) => renderToString(<App path={path} />);
+import { DICTS, LANGS, setLang, withLang } from './i18n';
+import type { Lang } from './i18n';
+export { META } from './content/site';
+export { DICTS, LANGS, withLang };
+export const render = (path: string, lang: Lang) => { setLang(lang); return renderToString(<App path={path} />); };

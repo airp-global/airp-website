@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { t } from './i18n';
 import { Router, useRouter } from './lib/router';
 import { initScroll } from './lib/scroll';
 import { detectTier, webglAvailable } from './lib/quality';
@@ -48,7 +49,7 @@ export default function App({ path }: { path: string }) {
   useEffect(() => initScroll(), []);
   return (
     <Router initial={path}>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">{t().ui.skipToContent}</a>
       <Preloader />
       <World />
       <Nav />

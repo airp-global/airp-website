@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+import type { H } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes, PointerEvent, ReactNode } from 'react';
 import { Link } from '../lib/router';
@@ -34,7 +36,8 @@ const magnet = {
   },
 };
 type BtnProps = { href?: string; gold?: boolean; cursor?: string; children: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>;
-export function Button({ href, gold, cursor = 'Enter', children, ...rest }: BtnProps) {
+export function Button({ href, gold, cursor, children, ...rest }: BtnProps) {
+  cursor ??= t().ui.cursor.enter;
   const cls = gold ? 'btn btn-gold' : 'btn';
   const body = <span className="btn-label">{children}</span>;
   if (href && /^\/(?!.*\.\w+$)/.test(href)) return <Link href={href} className={cls} data-cursor={cursor} {...magnet}>{body}</Link>;
@@ -103,26 +106,13 @@ export const SplitFlap = ({ text }: { text: string }) => (
   <span className="flaps"><span className="sr">{text}</span><span aria-hidden="true">{[...text].map((c, i) => <Flap key={i} char={c === ' ' ? ' ' : c} />)}</span></span>
 );
 
-/** Departures board: rows start blank and clatter into place once, when the board is seen. Real text stays in the DOM throughout. */
-export function Departure({ text, delay = 0 }: { text: string; delay?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(text);
-  useEffect(() => {
-    if (journey.reduced) return;
-    let id = 0, step = -delay;
-    const draw = () => setShown([...text].map((c, i) => (step < i ? ' ' : step < i + 7 && c !== ' ' ? 'ABCDEFGHIKLMNOPRSTUVY'[(i * 7 + delay) % 21] : c)).join(''));
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      id = window.setInterval(() => { step++; draw(); if (step > text.length + 7) clearInterval(id); }, 75);
-    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
-    if (ref.current!.getBoundingClientRect().top > innerHeight) { draw(); io.observe(ref.current!); }
-    return () => { io.disconnect(); clearInterval(id); };
-  }, [text, delay]);
-  return <span className="flaps" ref={ref}><span className="sr">{text}</span><span aria-hidden="true">{[...shown].map((c, i) => <Flap key={i} char={c} />)}</span></span>;
-}
+/** A status that is always readable: no animation that could leave it blank or half-written. */
+export const Soon = ({ children }: { children: ReactNode }) => <span className="soon-badge"><i aria-hidden="true" />{children}</span>;
 
-export function Countdown({ labels = ['Days', 'Hours', 'Mins', 'Secs'] }: { labels?: string[] }) {
+/** A headline with its accent: [before, accent, after]. */
+export const HL = ({ h }: { h: H }) => <>{h[0]}{h[0] && ' '}<em>{h[1]}</em>{h[2] && ' '}{h[2]}</>;
+
+export function Countdown({ labels = t().ui.countdown }: { labels?: string[] }) {
   const v = useCountdown();
   return (
     <div className="countdown" role="timer" aria-live="off">

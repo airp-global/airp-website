@@ -1,5 +1,6 @@
 /** Wallet logic ported from the old /presale/ page. Behaviour is unchanged. */
-import { PRESALE_START, PRESALE_DATETIME } from '../content/site';
+import { PRESALE_START } from '../content/site';
+import { t } from '../i18n';
 
 export type Token = 'BNB' | 'USDT' | 'USDC';
 export type Panel = 'not-connected' | 'connected' | 'tx-pending' | 'tx-success';
@@ -62,7 +63,7 @@ function onConnected(address: string) {
 
 export async function connectMetaMask() {
   if (!window.ethereum) {
-    alert('MetaMask not found.\n\nPlease install MetaMask from metamask.io and try again.');
+    alert(t().wallet.noMetaMask);
     window.open('https://metamask.io/download/', '_blank', 'noopener');
     return;
   }
@@ -71,12 +72,12 @@ export async function connectMetaMask() {
     if (!accounts.length) return;
     const chainId = await window.ethereum.request({ method: 'eth_chainId' });
     if (chainId !== BSC_CHAIN_ID && !(await switchToBSC())) {
-      alert('Please switch to BNB Smart Chain manually in MetaMask.');
+      alert(t().wallet.switchChain);
       return;
     }
     onConnected(accounts[0]);
   } catch (err: any) {
-    if (err.code !== 4001) alert('Connection failed: ' + err.message);
+    if (err.code !== 4001) alert(t().wallet.connectFailed + err.message);
   }
 }
 
@@ -109,14 +110,14 @@ export function preview(amount: string, token: Token) {
 
 export async function buyTokens(amount: string, token: Token) {
   const amt = parseFloat(amount);
-  if (!amt || amt <= 0) return alert('Please enter an amount.');
-  if (Date.now() < Date.parse(PRESALE_START)) return alert(`Presale has not started yet.\n\nLaunch: ${PRESALE_DATETIME}`);
-  if (PRESALE_CONTRACT === ZERO) return alert('Presale contract not yet deployed.\n\nContract address will be published at TGE via airpglobal.com');
+  if (!amt || amt <= 0) return alert(t().wallet.enterAmount);
+  if (Date.now() < Date.parse(PRESALE_START)) return alert(t().wallet.notStarted);
+  if (PRESALE_CONTRACT === ZERO) return alert(t().wallet.noContract);
 
   set({ panel: 'tx-pending' });
   try {
     if (token !== 'BNB') {
-      alert('USDT/USDC purchase will be enabled at TGE with deployed contract.');
+      alert(t().wallet.stableLater);
       return set({ panel: 'connected' });
     }
     const value = '0x' + BigInt(Math.round(amt * 1e18)).toString(16);
@@ -127,6 +128,6 @@ export async function buyTokens(amount: string, token: Token) {
     set({ panel: 'tx-success', txHash: 'TX: ' + hash.slice(0, 10) + '...' + hash.slice(-6) });
   } catch (err: any) {
     set({ panel: 'connected' });
-    if (err.code !== 4001) alert('Transaction failed: ' + (err.message || err));
+    if (err.code !== 4001) alert(t().wallet.txFailed + (err.message || err));
   }
 }

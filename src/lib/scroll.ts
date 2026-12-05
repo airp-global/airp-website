@@ -16,7 +16,6 @@ export const viewTime = () => {
   const a = Math.min(9, Math.floor(journey.t));
   return a === 1 ? 1 : a === 9 ? 10 : a + 0.6;
 };
-export const ACT_NAMES = ['Genesis', 'Network', 'Ledger', 'Nodes', 'Protocol', 'Supply', 'Vault', 'Gate', 'Consensus'];
 
 // Module level, because page effects run before the App effect that calls initScroll().
 if (typeof window !== 'undefined') {
