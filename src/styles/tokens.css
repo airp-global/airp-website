@@ -10,7 +10,7 @@
   --sans: 'Geist Variable', 'Geist Fallback', system-ui, sans-serif;
   --mono: 'Geist Mono Variable', 'Geist Mono Fallback', 'Courier New', ui-monospace, monospace;
   --serif: 'Instrument Serif', 'Instrument Fallback', Georgia, serif;
-  --fs-mega: clamp(2.9rem, 9.2vw, 13rem);
+  --fs-mega: clamp(2.3rem, 5.4vw, 7.4rem);
   --fs-display: clamp(2.5rem, 6.4vw, 8rem);
   --fs-h3: clamp(1.2rem, 1.1rem + .5vw, 1.6rem);
   --fs-lead: clamp(1.05rem, .98rem + .35vw, 1.35rem);

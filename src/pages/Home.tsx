@@ -35,7 +35,7 @@ export default function Home() {
         <Act n={1} len={216}>
           <div className="stage hero">
             <p className="badge">{HERO.badge.map((b) => <span key={b}>{b}</span>)}</p>
-            <h1 className="display mega"><span><Letters text="Powering the" /></span> <span><Letters text="Global" from={11} serif /> <Letters text="Airport" from={17} /></span> <span><Letters text="Economy" from={24} /></span></h1>
+            <h1 className="display mega"><span><Letters text="Powering the" /> <Letters text="Global" from={11} serif /></span> <span><Letters text="Airport" from={17} /> <Letters text="Economy" from={24} /></span></h1>
             <div className="hero-foot">
               <div>
                 <p className="lead">{HERO.lead}<br />{HERO.lead2}</p>

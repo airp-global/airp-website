@@ -19,7 +19,7 @@ main:focus { outline: none; }
 
 /* ---- type ---- */
 .display { font-size: var(--fs-display); font-weight: 330; line-height: .98; letter-spacing: -.03em; text-wrap: balance; }
-.display.mega { font-size: var(--fs-mega); line-height: .92; font-weight: 300; text-wrap: initial; }
+.display.mega { font-size: var(--fs-mega); line-height: 1; font-weight: 440; letter-spacing: -.042em; text-wrap: initial; }
 .display em { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
 .mega > span { display: block; }
 .lead { font-size: var(--fs-lead); line-height: 1.5; color: #b8c1d0; max-width: 36em; }
