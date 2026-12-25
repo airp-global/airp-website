@@ -22,17 +22,17 @@ export const TICKER: [string, string][] = [
 ];
 
 export const BADGES: { icon: IconName; label: string }[] = [
-  { icon: 'shield', label: 'Audit In Progress' },
+  { icon: 'shield', label: 'Audit Planned Before CEX Listing' },
   { icon: 'check', label: 'BSC (BEP-20)' },
-  { icon: 'lock', label: '3/5 Multi-Sig Treasury' },
+  { icon: 'lock', label: 'Presale Tokens Locked in Contract' },
   { icon: 'drop', label: 'Liquidity Lock: 12mo at TGE' },
   { icon: 'layers', label: 'OpenZeppelin Contracts' },
   { icon: 'ban', label: 'No Mint Function' },
 ];
 
 export const NUMBERS: { icon: IconName; value: string; label: string; sub: string; count?: boolean }[] = [
-  { icon: 'plane', value: '$220B+', label: 'Airport Retail Market', sub: 'Global annual revenue', count: true },
-  { icon: 'user', value: '4.8B', label: 'Annual Passengers', sub: 'Global air travelers', count: true },
+  { icon: 'plane', value: '$94B', label: 'Duty-Free & Travel Retail', sub: '2025 estimate, Mordor Intelligence', count: true },
+  { icon: 'user', value: '4.89B', label: 'Air Passengers', sub: 'Worldwide, 2024', count: true },
   { icon: 'coin', value: '$750K', label: 'Presale Target Raise', sub: '150M AIRP at $0.005', count: true },
   { icon: 'calendar', value: 'Jan 1', label: 'Presale Launch', sub: '2027 · 00:00 UTC+3' },
 ];
@@ -74,12 +74,12 @@ export const COMPARISON = [
 ] as const;
 
 export const TRUST: Item[] = [
-  { icon: 'key', title: '3/5 Multi-Signature', text: 'All treasury transactions require 3 of 5 independent signers — no single point of control.' },
-  { icon: 'clock', title: '48-Hour Time Lock', text: 'Large transfers are subject to 48-hour delay, giving the community time to review.' },
-  { icon: 'shield', title: 'External Security Audit', text: 'Full audit scheduled before CEX listing. Audit report will be published publicly.' },
-  { icon: 'layers', title: 'OpenZeppelin Libraries', text: 'Battle-tested audited contracts. ReentrancyGuard & SafeERC20 on all functions.' },
-  { icon: 'pause', title: 'Emergency Pause', text: 'Non-custodial circuit breaker. Pauses protocol in case of detected vulnerability.' },
-  { icon: 'search', title: 'On-Chain Verifiable', text: 'All contract functions will be publicly verifiable on BscScan in real time.' },
+  { icon: 'key', title: 'Tokens Locked Up Front', text: 'All 150,000,000 presale AIRP must be in the contract before the first purchase. Nobody, including the team, can take them out.' },
+  { icon: 'clock', title: 'Latest Claim Date On-Chain', text: 'TGE is planned for March 31, 2027. The contract opens claims by June 30, 2027 at the latest.' },
+  { icon: 'shield', title: 'Independent Audit Planned', text: 'An independent audit is planned before the CEX listing, and the report will be published.' },
+  { icon: 'layers', title: 'OpenZeppelin Libraries', text: 'Contracts are built on widely used OpenZeppelin libraries, with ReentrancyGuard and SafeERC20.' },
+  { icon: 'pause', title: 'Emergency Pause', text: 'New purchases can be paused if a problem is found. Claims can never be paused.' },
+  { icon: 'search', title: 'On-Chain Verifiable', text: 'The contract source code will be verified on BscScan, open for anyone to read.' },
 ];
 
 export const GATE = { text: `Limited allocation — 150,000,000 AIRP at $0.005. ${PRESALE_DATETIME}.` };

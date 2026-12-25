@@ -257,10 +257,8 @@ body:has(.flightplan) .page::before { background: linear-gradient(rgba(3, 4, 9, 
 @media (max-width: 1020px) { .nav .nav-cta { right: var(--gutter); flex-wrap: wrap; } }
 
 /* ---- scripts other than Latin ---- */
-:lang(ko) { word-break: keep-all; }
-:lang(ru) .display em, :lang(ko) .display em { font-family: var(--sans); font-style: normal; font-weight: inherit; letter-spacing: inherit; }
-:lang(ko) .label, :lang(ko) .chapter, :lang(ko) .stats dt, :lang(ko) .num, :lang(ko) .status, :lang(ko) th[scope=col], :lang(ko) .soon-badge { letter-spacing: .04em; }
-:lang(ru) .display, :lang(ko) .display { text-wrap: balance; }
+:lang(ru) .display em { font-family: var(--sans); font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+:lang(ru) .display { text-wrap: balance; }
 
 /* roadmap: the quarter leads, the status sits beside it */
 .phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -278,3 +276,13 @@ body:has(.flightplan) .page::before { background: linear-gradient(rgba(3, 4, 9, 
 .sold .phase { white-space: nowrap; }
 .sold div:has(> .phase) { flex-wrap: wrap; row-gap: 4px; }
 .sold .src { flex: 1 1 170px; }
+/* presale: sale terms tick box */
+.terms { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .terms span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold); }
+.panel .terms input { flex: none; width: 22px; height: 22px; padding: 0; accent-color: var(--gold); cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+/* claim page */
+.claim-now span { display: block; color: var(--muted); } .claim-now b { font: 350 clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem)/1.3 var(--mono); letter-spacing: -.04em; color: var(--gold); }
+.claim progress { width: 100%; }
+.unlocks { list-style: none; margin: 0; padding: 0; } .unlocks li { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.unlocks i { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--gold); } .unlocks .open i { background: var(--gold); }
+.unlocks span { flex: 1; } .unlocks small { display: block; color: var(--muted); } .unlocks b { font: 450 1.05rem var(--mono); }

@@ -30,6 +30,11 @@ export const SEL = {
   approve: '0x095ea7b3',
   allowance: '0xdd62ed3e',
   latestRoundData: '0xfeaf968c',
+  purchased: '0x522fe98e', // vesting, read by the claim page
+  claimed: '0xc884ef83',
+  claimable: '0x402914f5',
+  tgeTime: '0x3163e3a8',
+  claim: '0x4e71d92d',
 };
 
 /* ---------------- JSON-RPC with fallbacks ---------------- */
@@ -46,7 +51,7 @@ export async function call(to: string, data: string): Promise<string> {
   }
   throw last;
 }
-const words = (hex: string) => (hex.slice(2).match(/.{64}/g) ?? []).map((w) => BigInt('0x' + w));
+export const words = (hex: string) => (hex.slice(2).match(/.{64}/g) ?? []).map((w) => BigInt('0x' + w));
 export const pad = (v: bigint | string) => (typeof v === 'string' ? v.toLowerCase().replace(/^0x/, '') : v.toString(16)).padStart(64, '0');
 /** 18-decimal integer to a JS number (fine for display). */
 export const fromWei = (v: bigint) => Number(v / 10n ** 12n) / 1e6;
@@ -62,7 +67,8 @@ export const liveStore = { get: () => live, subscribe: (f: () => void) => { subs
 
 const phaseNow = (sold: number): Phase => {
   const now = Date.now();
-  if (now < Date.parse(PRESALE_START)) return 'upcoming';
+  // without a published contract nothing can be bought, so the sale is never shown as live
+  if (now < Date.parse(PRESALE_START) || PRESALE_CONTRACT === ZERO) return 'upcoming';
   return now > PRESALE_END || sold >= HARD_CAP ? 'ended' : 'live';
 };
 

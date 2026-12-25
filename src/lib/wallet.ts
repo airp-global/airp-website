@@ -1,6 +1,6 @@
 /** Wallet connection and the two purchase paths (BNB, USDT). Figures come from ./chain. */
 import { PRESALE_START } from '../content/site';
-import { t } from '../i18n';
+import { getLang, t } from '../i18n';
 import { AIRP_PRICE_USD, liveStore, MAX_USD, MIN_USD, pad, PRESALE_CONTRACT, readPresale, refreshPrice, SEL, toWei, USDT, ZERO } from './chain';
 
 export type Token = 'BNB' | 'USDT';
@@ -114,7 +114,7 @@ export function preview(amount: string, token: Token) {
 }
 
 /** Waits until a transaction is mined; throws if it reverted. */
-async function mined(hash: string) {
+export async function mined(hash: string) {
   for (let i = 0; i < 90; i++) {
     const r = await window.ethereum!.request({ method: 'eth_getTransactionReceipt', params: [hash] });
     if (r) { if (r.status !== '0x1') throw new Error('reverted'); return; }
@@ -122,11 +122,26 @@ async function mined(hash: string) {
   }
   throw new Error('timeout');
 }
-const send = (to: string, data: string, value?: string): Promise<string> =>
+export const send = (to: string, data: string, value?: string): Promise<string> =>
   window.ethereum!.request({ method: 'eth_sendTransaction', params: [{ from: state.address, to, data, ...(value ? { value } : {}) }] });
+
+/**
+ * Opens the whitepaper on its Sale Terms page (page 2). Wallet apps and phones often cannot
+ * show a PDF, so touch devices get the same page as HTML.
+ */
+export function openSaleTerms() {
+  const l = getLang();
+  const url = matchMedia('(pointer: coarse)').matches ? `/whitepaper/terms-${l}.html` : `/whitepaper/AIRP-Global-Whitepaper-${l.toUpperCase()}.pdf#page=2`;
+  // some wallet browsers block new tabs: then show the terms in this one
+  if (!window.open(url, '_blank')) window.location.href = url;
+}
+
+/** The sale is closed in Korea. A static site only knows the device's own time zone, so the Sale Terms state it too. */
+export const regionClosed = () => /^(Asia\/Seoul|ROK)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
 export async function buyTokens(amount: string, token: Token) {
   const W = t().wallet, amt = parseFloat(amount);
+  if (regionClosed()) return alert(W.closedRegion);
   if (!amt || amt <= 0) return alert(W.enterAmount);
   if (Date.now() < Date.parse(PRESALE_START)) return alert(W.notStarted);
   if (PRESALE_CONTRACT === ZERO) return alert(W.noContract);

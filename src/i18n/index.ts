@@ -1,17 +1,16 @@
 import { en } from './en';
 import type { Dict, H } from './en';
-import { ko } from './ko';
 import { ru } from './ru';
 import { tr } from './tr';
 
 export type { Dict, H };
-export type Lang = 'en' | 'tr' | 'ru' | 'ko';
-export const LANGS: Lang[] = ['en', 'tr', 'ru', 'ko'];
-export const DICTS: Record<Lang, Dict> = { en, tr, ru, ko };
+export type Lang = 'en' | 'tr' | 'ru';
+export const LANGS: Lang[] = ['en', 'tr', 'ru'];
+export const DICTS: Record<Lang, Dict> = { en, tr, ru };
 
 /** "/tr/faq/" -> ["tr", "/faq/"]. English has no prefix. */
 export const splitLang = (p: string): [Lang, string] => {
-  const m = p.match(/^\/(tr|ru|ko)(\/.*)?$/);
+  const m = p.match(/^\/(tr|ru)(\/.*)?$/);
   return m ? [m[1] as Lang, m[2] || '/'] : ['en', p];
 };
 export const withLang = (l: Lang, p: string) => (l === 'en' ? p : `/${l}${p}`);

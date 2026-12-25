@@ -3,6 +3,9 @@ export const PRESALE_START = '2027-01-01T00:00:00+03:00';
 export const PRESALE_DATE = 'January 1, 2027';
 export const PRESALE_DATETIME = 'January 1, 2027 at 00:00 UTC+3';
 
+/** Planned TGE. Once the contract is live, the claim page reads the real date from it. */
+export const PLANNED_TGE = '2027-03-31T00:00:00+03:00';
+
 export const LINKS = {
   x: 'https://x.com/airpglobal',
   telegram: 'https://t.me/airpglobal',
@@ -29,6 +32,7 @@ export const META: Record<string, Meta> = {
   '/tokenomics/': { title: 'Tokenomics — AIRP Global', description },
   '/roadmap/': { title: 'Roadmap — AIRP Global', description },
   '/presale/': { title: 'Presale — AIRP Global', description },
+  '/claim/': { title: 'Claim Tokens — AIRP Global', description },
   '/whitepaper/': { title: 'Whitepaper — AIRP Global', description },
   '/faq/': { title: 'FAQ — AIRP Global', description },
   '/404/': { title: 'Page not found — AIRP Global', description },

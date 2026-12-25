@@ -11,7 +11,7 @@ import { Button, Logo } from './kit';
 /** Same behaviour as before: opens the wallet on /presale/, otherwise goes there. */
 export function ConnectWallet({ gold = false }: { gold?: boolean }) {
   const { path, navigate } = useRouter(), T = useT();
-  return <Button gold={gold} cursor={T.ui.cursor.connect} onClick={() => (path === '/presale/' ? connectMetaMask() : navigate('/presale/'))}>{T.ui.connect}</Button>;
+  return <Button gold={gold} cursor={T.ui.cursor.connect} onClick={() => (path === '/presale/' || path === '/claim/' ? connectMetaMask() : navigate('/presale/'))}>{T.ui.connect}</Button>;
 }
 
 /** Plain links: a language is a full page load, so every page stays real, indexable HTML. */
@@ -85,6 +85,7 @@ export function Footer() {
       </div>
       <nav aria-label={T.ui.pages}><h2>{T.ui.pages}</h2>{NAV.map((n, i) => <Link key={n.href} href={n.href}>{T.nav[i]}</Link>)}</nav>
       <nav aria-label={T.ui.resources}><h2>{T.ui.resources}</h2>
+        <Link href="/claim/">{T.ui.claim}</Link>
         <Link href="/whitepaper/">{T.ui.documentation}</Link>
         <span className="soon">{T.ui.audit} <small>{T.ui.comingSoon}</small></span>
         <span className="soon">{T.ui.brandKit} <small>{T.ui.comingSoon}</small></span>

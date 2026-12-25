@@ -1,0 +1,61 @@
+// Real contracts on a local chain + the real site in Chrome with a stand-in wallet.
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const R=new URL('../..',import.meta.url).pathname.replace(/^\/([A-Z]:)/,'$1').replace(/\/$/,''), OUT=R+'/shots/';
+const { chromium } = createRequire(R+'/package.json')('playwright-core');
+const RPC='http://127.0.0.1:8599', WEB='http://localhost:5199';
+const kids=[spawn('node',[R+'/contracts/node_modules/hardhat/dist/src/cli.js','node','--port','8599'],{cwd:R+'/contracts',stdio:'ignore'}),spawn('node',[R+'/node_modules/vite/bin/vite.js','--port','5199','--strictPort'],{cwd:R,stdio:'ignore'})];
+const stop=()=>kids.forEach(k=>k.kill()); process.on('exit',stop); setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},75000);
+const rpc=async(method,params=[])=>{const j=await(await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})})).json();if(j.error)throw new Error(method+': '+j.error.message);return j.result};
+const up=async f=>{for(let i=0;i<100;i++){try{await f();return}catch{await new Promise(r=>setTimeout(r,250))}}throw new Error('not up')};
+await up(()=>rpc('eth_chainId')); await up(async()=>{if(!(await fetch(WEB)).ok)throw 0});
+const p=v=>BigInt(v).toString(16).padStart(64,'0');
+const art=(f,n)=>{const w=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?w(d+'/'+e.name):[d+'/'+e.name]);const x=w(R+'/contracts').filter(y=>!y.includes('node_modules')&&y.endsWith('/'+n+'.json'));return JSON.parse(fs.readFileSync(x[0])).bytecode};
+const [dep,treasury,buyer]=await rpc('eth_accounts');
+const START=1798750800,TGE=1806440400,FINAL=1814302800;
+const tx=async(o)=>{const h=await rpc('eth_sendTransaction',[{from:dep,gas:'0x5b8d80',...o}]);const r=await rpc('eth_getTransactionReceipt',[h]);if(r.status!=='0x1')throw new Error('revert');return r};
+const mk=async(n,args='')=>(await tx({data:art('',n)+args})).contractAddress;
+const token=await mk('AirpToken',p(dep)),usdt=await mk('MockUSDT'),feed=await mk('MockFeed');
+const sale=await mk('AirpPresale',[token,usdt,feed,treasury,dep,START,TGE,FINAL].map(p).join(''));
+await tx({to:token,data:'0xa9059cbb'+p(sale)+p(150000000n*10n**18n)});
+await tx({to:usdt,data:'0x40c10f19'+p(buyer)+p(10000n*10n**18n)});
+const at=async t=>{await rpc('evm_setNextBlockTimestamp',[t]);await tx({to:feed,data:'0xf4f4ca3a'.length?FEEDSET+p(80000000000n)+p(t):''})};
+var FEEDSET; { const m=JSON.stringify(fs.readdirSync(R+'/contracts/artifacts/build-info').map(f=>JSON.parse(fs.readFileSync(R+'/contracts/artifacts/build-info/'+f)))).match(/"set\(int256,uint256\)":"([0-9a-f]{8})"/); FEEDSET='0x'+m[1]; }
+await at(START+60);
+const bal=async(t,a)=>Number(BigInt(await rpc('eth_call',[{to:t,data:'0x70a08231'+p(a)},'latest']))/10n**15n)/1000;
+let bad=0; const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,x);if(!c)bad++};
+const b=await chromium.launch({channel:'chrome',args:['--use-angle=d3d11']});
+const ctx=async(tz,o={})=>{const c=await b.newContext({viewport:{width:1280,height:900},timezoneId:tz,reducedMotion:'reduce',...o});
+  await c.route('**/src/lib/chain.ts*',async r=>{const q=await r.fetch();let s=await q.text();s=s.replace(/PRESALE_CONTRACT = ZERO/,`PRESALE_CONTRACT = "${sale}"`).replaceAll('0x55d398326f99059fF775485246999027B3197955',usdt).replaceAll('0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE',feed);await r.fulfill({response:q,body:s})});
+  for(const u of ['https://bsc-dataseed.binance.org/','https://bsc-rpc.publicnode.com/**','https://bsc-dataseed1.defibit.io/**'])await c.route(u,async r=>{const q=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:r.request().postData()});await r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:await q.text()})});
+  await c.exposeFunction('__rpc',async(m,a)=>{try{if(m==='eth_requestAccounts'||m==='eth_accounts')return{r:[buyer]};if(m==='eth_chainId')return{r:'0x38'};return{r:await rpc(m,a)}}catch(e){return{e:e.message}}});
+  await c.addInitScript(()=>{window.ethereum={request:async({method,params})=>{const x=await window.__rpc(method,params||[]);if(x.e)throw new Error(x.e);return x.r},on(){}}});
+  const g=await c.newPage();g.on('pageerror',e=>ok('no page error',false,e.message));g.on('dialog',d=>{g.last=d.message();d.accept()});return [c,g]};
+try{
+  let [c,g]=await ctx('Europe/Istanbul');await g.clock.setFixedTime((START+120)*1000);
+  await g.goto(WEB+'/tr/presale/');const buy=g.locator('.widget .btn-gold',{hasText:'$AIRP Al'});await buy.waitFor();
+  ok('buy locked before terms',await buy.isDisabled());
+  const [pop]=await Promise.all([c.waitForEvent('page'),g.locator('.terms input').click()]);
+  ok('tick opens whitepaper at terms page',/AIRP-Global-Whitepaper-TR\.pdf#page=2/.test(await pop.evaluate(()=>location.href).catch(()=>pop.url())),pop.url());await pop.close();
+  ok('ticked and buy unlocked',await g.locator('.terms input').isChecked()&&await buy.isEnabled());
+  await g.locator('.tabs button',{hasText:'USDT'}).click();await g.locator('.panel input[type=number]').fill('1000');
+  await g.locator('.widget').screenshot({path:OUT+'e-buy.png'});await buy.click();await g.getByText('Satın Alma Başarılı!').waitFor({timeout:15000});
+  ok('USDT purchase: treasury got 1000',await bal(usdt,treasury)===1000);
+  await g.getByText('Daha Fazla Al').click();await g.locator('.tabs button',{hasText:'BNB'}).click();
+  await g.waitForFunction(()=>document.querySelector('.rate'),null,{timeout:8000}).catch(()=>{});
+  await g.locator('.panel input[type=number]').fill('1');if(!await g.locator('.terms input').isChecked()){const [q]=await Promise.all([c.waitForEvent('page'),g.locator('.terms input').click()]);await q.close()}
+  const before=BigInt(await rpc('eth_getBalance',[treasury,'latest']));await buy.click();await g.getByText('Satın Alma Başarılı!').waitFor({timeout:15000});
+  ok('BNB purchase: treasury got 1 BNB',BigInt(await rpc('eth_getBalance',[treasury,'latest']))-before===10n**18n);
+  await g.getByText('Token Talebi').first().click();await g.locator('.claim-now').waitFor({timeout:9000});
+  ok('claim page: 360,000 bought, nothing claimable',/360,000 AIRP/.test(await g.locator('.claim').innerText())&&await g.locator('.claim .btn-gold').isDisabled());
+  await rpc('evm_setNextBlockTimestamp',[TGE+30*86400]);await rpc('evm_mine');await g.clock.setFixedTime((TGE+30*86400+5)*1000);await g.reload();
+  const cl=g.locator('.claim .btn-gold',{hasText:'Talep Et'});await cl.waitFor({timeout:9000});await g.screenshot({path:OUT+'e-claim.png',fullPage:true});
+  await cl.click();await g.getByText('Tokenleriniz cüzdanınızda').waitFor({timeout:15000});ok('claimed 43.75% = 157,500',await bal(token,buyer)===157500,String(await bal(token,buyer)));await c.close();
+  [c,g]=await ctx('Asia/Seoul');await g.goto(WEB+'/presale/');await g.locator('.terms input').waitFor();
+  ok('Korea: message shown, buy disabled',await g.getByText('not available in the Republic of Korea').isVisible()&&await g.locator('.widget .btn-gold',{hasText:'Buy'}).isDisabled());await c.close();
+  [c,g]=await ctx('Europe/Moscow',{viewport:{width:390,height:844},isMobile:true,hasTouch:true});await g.goto(WEB+'/ru/presale/');await g.locator('.terms input').waitFor();
+  const [m]=await Promise.all([c.waitForEvent('page'),g.locator('.terms input').tap()]);await m.waitForLoadState();ok('phone opens HTML terms',/terms-ru\.html/.test(m.url()));await m.screenshot({path:OUT+'e-terms-m.png'});
+  await g.goto(WEB+'/ru/claim/');await g.waitForTimeout(1500);ok('phone claim: no sideways scroll',await g.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await g.screenshot({path:OUT+'e-claim-m.png',fullPage:true});
+}catch(e){ok('run',false,e.message.slice(0,500))}
+await b.close();console.log(bad?bad+' FAILED':'ALL PASSED');process.exit(bad?1:0);

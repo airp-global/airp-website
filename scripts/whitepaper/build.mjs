@@ -10,7 +10,7 @@ import { markPath } from '../../src/lib/logo.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const url = (p) => pathToFileURL(path.join(ROOT, p)).href;
-const LANGS = (process.argv[2] ? [process.argv[2]] : ['en', 'tr', 'ru', 'ko']);
+const LANGS = (process.argv[2] ? [process.argv[2]] : ['en', 'tr', 'ru']);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Same figures as the website (src/content/pages.ts). Never translated.
@@ -22,7 +22,7 @@ const ALLOC = [
 ];
 // Vesting bars in months from TGE: [kind, from, to]. kind: lin = linear, lock = locked/cliff, tge = released at TGE, gov = governance, fade = gradual (unspecified pace)
 const VEST = [
-  [['lin', 0, 4], ['tge', 0, 0.5]],
+  [0, 1, 2, 3, 4].map((m) => ['tge', m, m]),
   [['lin', 0, 24]],
   [['lock', 0, 12], ['fade', 12, 20]],
   [['lin', 0, 12]],
@@ -57,7 +57,7 @@ function gantt(c) {
     for (const [k, a, b] of bars) {
       const fill = k === 'lin' ? 'url(#lin)' : k === 'lock' ? 'url(#hatch)' : k === 'fade' ? 'url(#fade)' : k === 'tge' ? '#E8C98A' : 'none';
       if (k === 'gov') s += `<rect x="${x(a)}" y="${y + 9}" width="${x(b) - x(a)}" height="12" rx="6" fill="none" stroke="rgba(138,148,166,.7)" stroke-dasharray="3 4"/>`;
-      else if (k === 'tge') s += `<circle cx="${x(0) + 6}" cy="${y + 15}" r="6" fill="#E8C98A"/>`;
+      else if (k === 'tge') s += `<circle cx="${x(a) + 5}" cy="${y + 15}" r="${a ? 4 : 5.5}" fill="#E8C98A"/>`;
       else s += `<rect x="${x(a)}" y="${y + 9}" width="${Math.max(2, x(b) - x(a))}" height="12" rx="6" fill="${fill}"${k === 'lock' ? ' stroke="rgba(232,201,138,.5)" stroke-width=".8"' : ''}/>`;
     }
   });
@@ -75,10 +75,32 @@ function stack() {
   return s + '<line x1="110" y1="10" x2="110" y2="40" stroke="#E8C98A" stroke-dasharray="2 4"/><circle cx="110" cy="8" r="3" fill="#E8C98A"/></svg>';
 }
 
+/** Tokens in circulation, in millions, at months 0, 6, 12, 24 and 36 after the TGE (rows of the vesting table). */
+const CIRC = [0, 6, 12, 24, 36].map((m) => [m, [
+  37.5 + 28.125 * Math.min(4, m), // presale: 25%, then four monthly parts
+  (200 * Math.min(24, m)) / 24, 18.75, // ecosystem, opening pool
+  (150 * Math.min(12, m)) / 12, (150 * Math.min(18, Math.max(0, m - 6))) / 18, (100 * Math.min(36, m)) / 36, // marketing, team, staking
+]]);
+function circulation(c) {
+  const W = 640, H = 210, base = 172, bw = 62, gap = (W - 5 * bw) / 5, sc = 140 / 800;
+  let s = `<svg viewBox="0 0 ${W} ${H + 22}" class="gantt">`;
+  CIRC.forEach(([m, parts], i) => {
+    const x = gap / 2 + i * (bw + gap); let y = base;
+    parts.forEach((v, k) => { const h = v * sc; y -= h; if (h) s += `<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(0, h - 0.8).toFixed(1)}" fill="${ALLOC[k].color}"/>`; });
+    s += `<text x="${x + bw / 2}" y="${(y - 7).toFixed(1)}" text-anchor="middle" class="gl">${Math.round(parts.reduce((a, b) => a + b, 0))}M</text><text x="${x + bw / 2}" y="${base + 16}" text-anchor="middle" class="gt">${m}</text>`;
+  });
+  s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(238,242,247,.2)"/><text x="${W}" y="${base + 32}" text-anchor="end" class="gt">${esc(c.monthLabel)}</text></svg>`;
+  return s + `<div class="legend wrap">${ALLOC.slice(0, 6).map((a, i) => `<span><i class="sw" style="background:${a.color}"></i>${esc(c.vesting.rows[i][0])}</span>`).join('')}</div>`;
+}
+const termsBody = (c) => `<h1>${esc(c.terms.title)}</h1><p class="lead">${esc(c.terms.lead)}</p><dl class="terms">${c.terms.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+/** The Sale Terms page on its own, for phones and wallet apps that cannot show a PDF. */
+const termsPage = (c) => `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(c.terms.title)} — AIRP Global</title><style>
+body{margin:0;background:#060A13;color:#EEF2F7;font:17px/1.6 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:28px 20px 60px}h1{font-size:2rem;line-height:1.15;font-weight:500;margin:22px 0 10px}.lead{color:#C2CAD6}dl{margin:26px 0}dl div{padding:16px 0;border-top:1px solid rgba(238,242,247,.14)}dt{color:#E8C98A;font-weight:600}dd{margin:4px 0 0}a{display:inline-block;padding:14px 22px;border-radius:99px;background:#E8C98A;color:#14100a;text-decoration:none;font-weight:600}</style></head><body><main>${logo(40)}${termsBody(c)}<a href="/whitepaper/${c.file}">${esc(c.terms.more)}</a></main></body></html>`;
+
 /* ---------------- page frame ---------------- */
 function pages(c) {
   const P = []; // [id, title, html]
-  const sec = (id, n, title, body, extra = '') => P.push([id, title, `<section class="page ${extra}"><div class="kicker"><span>${String(n).padStart(2, '0')}</span>${cube(14)}<span>${esc(title)}</span></div>${body}</section>`, n]);
+  const sec = (id, n, title, body, extra = '') => P.push([id, title, `<section class="page ${extra}"><div class="kicker"><span>${String(n).padStart(2, '0')}</span>${cube(14)}<span>${esc(title)}</span></div><div class="fit">${body}</div></section>`, n]);
   const lead = (t) => `<p class="lead">${esc(t)}</p>`;
   const h1 = (t) => `<h1>${esc(t)}</h1>`;
   const list = (a) => `<ul class="ticks">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -91,6 +113,7 @@ function pages(c) {
     <div class="cover-body"><p class="tag">${esc(c.cover.kicker)}</p><h1 class="title">${T(c.cover.title)}</h1><p class="lead">${esc(c.cover.lead)}</p>
       <dl class="cover-facts">${c.cover.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
     <div class="cover-foot"><span>${esc(c.version)} · ${esc(c.date)}</span><span>www.airpglobal.com</span></div></section>`]);
+  P.push(['terms', c.terms.title, `<section class="page"><div class="kicker">${cube(14)}<span>${esc(c.terms.title)}</span></div><div class="fit">${termsBody(c)}</div></section>`, '–']);
   P.push(['toc', null, '']); // filled once page numbers are known
 
   const S = c.summary;
@@ -101,13 +124,14 @@ function pages(c) {
   const M = c.market, A = c.architecture;
   sec('market', 2, M.title, `${h1(M.title)}${lead(M.lead)}<div class="bigstats">${M.stats.map(([v, l, s]) => `<div class="panel"><b>${esc(v)}</b><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join('')}</div>
     <h2>${esc(M.gapsTitle)}</h2><div class="grid2">${M.gaps.map(([t, d], i) => `<div class="panel"><span class="idx">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
-    <h2>${esc(A.compareTitle)}</h2>${table(A.compareHead, A.compare.map(([f, a, b]) => [f, `<span class="ok">${esc(a)}</span>`, `<span class="no">${esc(b)}</span>`]), 'cmp')}`);
+    <h2>${esc(A.compareTitle)}</h2>${table(A.compareHead, A.compare.map(([f, a, b]) => [f, `<span class="ok">${esc(a)}</span>`, `<span class="no">${esc(b)}</span>`]), 'cmp')}<p class="fine">${esc(M.sources)}</p>`);
 
   sec('architecture', 3, A.title, `${h1(A.title)}${lead(A.lead)}<div class="arch">${stack()}<ol class="layers">${A.layers.map(([t, s, d], i) => `<li class="panel"><span class="idx">0${i + 1}</span><div><h3>${esc(t)}</h3><small>${esc(s)}</small><p>${esc(d)}</p></div></li>`).join('')}</ol></div>
     <h2>${esc(A.forTitle)}</h2><div class="grid3">${A.for.map(([t, d]) => `<div class="panel">${cube(20)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`);
 
   const U = c.utility;
   sec('utility', 4, U.title, `${h1(U.title)}${lead(U.lead)}<div class="grid3 tall">${U.cols.map(([t, a], i) => `<div class="panel"><span class="idx">0${i + 1}</span><h3>${esc(t)}</h3>${list(a)}</div>`).join('')}</div>
+    <h2>${esc(U.exampleTitle)}</h2>${table(U.exampleHead, U.example.map(([a, b, d]) => [a, esc(b), `<b class="gold">${esc(d)}</b>`]))}
     <div class="callout"><h3>${esc(U.mechTitle)}</h3><p>${esc(U.mech)}</p></div>`, 'with-art');
 
   const K = c.tokenomics;
@@ -124,53 +148,57 @@ function pages(c) {
     ${table([c.tokenomics.head[0], V.title], V.rows.map(([k, v]) => [k, esc(v)]), 'spec')}<div class="callout"><h3>${esc(V.enforceTitle)}</h3><p>${esc(V.enforce)}</p></div>`);
 
   const TR = c.treasury, max = Math.max(...TR.funds.map((f) => f[1]));
-  sec('treasury', 8, TR.title, `${h1(TR.title)}${lead(TR.lead)}<h2>${esc(TR.fundsTitle)}</h2><div class="panel bars">${TR.funds.map(([k, v]) => `<div><span>${esc(k)}</span><i><u style="width:${(v / max) * 100}%"></u></i><b>${v}%</b></div>`).join('')}</div>
+  const LQ = c.liquidity;
+  sec('liquidity', 8, LQ.title, `${h1(LQ.title)}${lead(LQ.lead)}<h2>${esc(LQ.launchTitle)}</h2><p>${esc(LQ.launch)}</p>${table(LQ.head, LQ.scen.map((r) => [r[0], ...r.slice(1).map(esc)]), 'spec')}
+    <h2>${esc(LQ.circTitle)}</h2><div class="panel chart">${circulation(c)}</div><p class="fine">${esc(LQ.circNote)}</p><div class="callout"><h3>${esc(LQ.whyTitle)}</h3><p>${esc(LQ.why)}</p></div>`);
+
+  sec('treasury', 9, TR.title, `${h1(TR.title)}${lead(TR.lead)}<h2>${esc(TR.fundsTitle)}</h2><div class="panel bars">${TR.funds.map(([k, v]) => `<div><span>${esc(k)}</span><i><u style="width:${(v / max) * 100}%"></u></i><b>${v}%</b></div>`).join('')}</div>
     <h2>${esc(TR.controlsTitle)}</h2><ul class="checks">${TR.controls.map((x) => `<li>${cube(16)}<span>${esc(x)}</span></li>`).join('')}</ul>`);
 
   const TE = c.technical;
-  sec('technical', 9, TE.title, `${h1(TE.title)}${lead(TE.lead)}<div class="flow">${TE.flow.map((f, i) => `${i ? '<i class="arrow"></i>' : ''}<div class="node">${cube(26)}<span>${esc(f)}</span></div>`).join('')}</div>
+  sec('technical', 10, TE.title, `${h1(TE.title)}${lead(TE.lead)}<div class="flow">${TE.flow.map((f, i) => `${i ? '<i class="arrow"></i>' : ''}<div class="node">${cube(26)}<span>${esc(f)}</span></div>`).join('')}</div>
     <div class="grid3 blocks">${TE.blocks.map(([t, a]) => `<div class="panel"><h3>${esc(t)}</h3>${list(a)}</div>`).join('')}</div>`);
 
   const D = c.deployment;
-  sec('deployment', 10, D.title, `${h1(D.title)}${lead(D.lead)}<img class="band" src="${url('scripts/whitepaper/art/ledger.jpg')}"><div class="stages">${D.stages.map(([t, d], i) => `<div class="panel"><span class="idx">${esc(t)}</span><div class="pips">${'<i class="on"></i>'.repeat(i + 1)}${'<i></i>'.repeat(2 - i)}</div><p>${esc(d)}</p></div>`).join('')}</div>
+  sec('deployment', 11, D.title, `${h1(D.title)}${lead(D.lead)}<img class="band" src="${url('scripts/whitepaper/art/ledger.jpg')}"><div class="stages">${D.stages.map(([t, d], i) => `<div class="panel"><span class="idx">${esc(t)}</span><div class="pips">${'<i class="on"></i>'.repeat(i + 1)}${'<i></i>'.repeat(2 - i)}</div><p>${esc(d)}</p></div>`).join('')}</div>
     <div class="callout"><h3>${esc(D.focusTitle)}</h3><p>${esc(D.focus)}</p></div>`);
 
   const R = c.roadmap;
-  sec('roadmap', 11, R.title, `${h1(R.title)}${lead(R.lead)}<ol class="road">${R.phases.map(([q, st, t, a], i) => `<li class="panel ${i ? '' : 'now'}"><p class="phase-head"><b>${esc(q)}</b><span class="status s${i}">${esc(st)}</span></p><h3>${esc(t)}</h3>${list(a)}</li>`).join('')}</ol><p class="fine">${esc(R.note)}</p>`);
+  sec('roadmap', 12, R.title, `${h1(R.title)}${lead(R.lead)}<ol class="road">${R.phases.map(([q, st, t, a], i) => `<li class="panel ${i ? '' : 'now'}"><p class="phase-head"><b>${esc(q)}</b><span class="status s${i}">${esc(st)}</span></p><h3>${esc(t)}</h3>${list(a)}</li>`).join('')}</ol><p class="fine">${esc(R.note)}</p>`);
 
   const G = c.governance;
-  sec('governance', 12, G.title, `${h1(G.title)}${lead(G.lead)}<div class="grid2 gov"><div class="panel"><span class="idx">01</span><h3>${esc(G.now[0])}</h3><p>${esc(G.now[1])}</p></div><div class="panel"><span class="idx">02 · DAO</span><h3>${esc(G.next[0])}</h3><p>${esc(G.next[1])}</p></div></div>
+  sec('governance', 13, G.title, `${h1(G.title)}${lead(G.lead)}<div class="grid2 gov"><div class="panel"><span class="idx">01</span><h3>${esc(G.now[0])}</h3><p>${esc(G.now[1])}</p></div><div class="panel"><span class="idx">02 · DAO</span><h3>${esc(G.next[0])}</h3><p>${esc(G.next[1])}</p></div></div>
     <h2>${esc(G.paramsTitle)}</h2>${table(G.head, G.params.map(([k, v]) => [k, esc(v)]), 'spec')}<p class="fine">${esc(G.note)}</p>`);
 
   const SE = c.security, lvl = (k) => `<span class="lvl ${k}">${esc(SE.levels[k])}</span>`;
-  sec('security', 13, SE.title, `${h1(SE.title)}${lead(SE.lead)}<div class="grid3 checks6">${SE.checks.map(([t, d]) => `<div class="panel">${cube(20)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  sec('security', 14, SE.title, `${h1(SE.title)}${lead(SE.lead)}<div class="grid3 checks6">${SE.checks.map(([t, d]) => `<div class="panel">${cube(20)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
     <h2>${esc(SE.matrixTitle)}</h2>${table(SE.matrixHead, SE.matrix.map(([r, l, im, m]) => [r, lvl(l), lvl(im), esc(m)]), 'matrix')}`);
-  P.push(['risk', SE.title, `<section class="page"><div class="kicker"><span>13</span>${cube(14)}<span>${esc(SE.title)}</span></div><h1>${esc(SE.statementTitle)}</h1><ul class="risks">${SE.statement.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="warn big">${esc(SE.warning)}</p></section>`, null]);
+  P.push(['risk', SE.title, `<section class="page"><div class="kicker"><span>14</span>${cube(14)}<span>${esc(SE.title)}</span></div><div class="fit"><h1>${esc(SE.statementTitle)}</h1><ul class="risks">${SE.statement.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="warn big">${esc(SE.warning)}</p></div></section>`, null]);
 
   const LG = c.legal;
-  sec('legal', 14, LG.title, `${h1(LG.title)}<div class="legal">${LG.items.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`);
+  sec('legal', 15, LG.title, `${h1(LG.title)}<div class="legal">${LG.items.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`);
 
   const CH = c.channels;
-  P.push(['channels', CH.title, `<section class="page"><div class="kicker">${cube(14)}<span>${esc(CH.title)}</span></div>${h1(CH.title)}${lead(CH.lead)}
+  P.push(['channels', CH.title, `<section class="page"><div class="kicker">${cube(14)}<span>${esc(CH.title)}</span></div><div class="fit">${h1(CH.title)}${lead(CH.lead)}
     <div class="grid2 chan">${CH.list.map(([k, v]) => `<div class="panel"><span class="idx">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
-    <div class="callout"><h3>${esc(CH.contract[0])}</h3><p>${esc(CH.contract[1])}</p></div><p class="warn"><b>${esc(CH.warning[0])}.</b> ${esc(CH.warning[1])}</p></section>`, null]);
+    <div class="callout"><h3>${esc(CH.contract[0])}</h3><p>${esc(CH.contract[1])}</p></div><p class="warn"><b>${esc(CH.warning[0])}.</b> ${esc(CH.warning[1])}</p></div></section>`, null]);
 
-  P.push(['closing', null, `<section class="page closing"><img class="art" src="${url('scripts/whitepaper/art/closing.jpg')}"><div class="veil"></div><div class="brand">${logo(56)}</div><h1 class="title">${T(c.closing.title)}</h1><p class="official">${esc(c.official)}</p><div class="cover-foot"><span>${esc(c.version)} · ${esc(c.date)}</span><span>www.airpglobal.com</span></div></section>`]);
+  P.push(['closing', null, `<section class="page closing"><img class="art" src="${url('scripts/whitepaper/art/closing.jpg')}"><div class="veil"></div><div class="closing-body">${logo(56)}<h1 class="title">${T(c.closing.title)}</h1><p class="official">${esc(c.official)}</p></div><div class="cover-foot"><span>${esc(c.version)} · ${esc(c.date)}</span><span>www.airpglobal.com</span></div></section>`]);
 
   // contents, now that every page has a number
   const toc = P.map(([id, title, , n], i) => [id, title, n, i + 1]).filter(([id, t, n]) => t && n);
-  P[1][2] = `<section class="page"><div class="kicker">${cube(14)}<span>${esc(c.contents)}</span></div><h1>${esc(c.contents)}</h1><ol class="toc">${toc.map(([, t, n, pg]) => `<li><span class="n">${String(n).padStart(2, '0')}</span><span class="t">${esc(t)}</span><i></i><span class="p">${String(pg).padStart(2, '0')}</span></li>`).join('')}</ol>
+  P[2][2] = `<section class="page"><div class="kicker">${cube(14)}<span>${esc(c.contents)}</span></div><h1>${esc(c.contents)}</h1><ol class="toc">${toc.map(([id, t, n, pg]) => `<li><a href="#${id}"><span class="n">${n === '–' ? n : String(n).padStart(2, '0')}</span><span class="t">${esc(t)}</span><i></i><span class="p">${String(pg).padStart(2, '0')}</span></a></li>`).join('')}</ol>
     <div class="toc-art">${cube(30)}${cube(22, '#3FA9FF')}${cube(16, '#7CF4FF')}</div></section>`;
   // header and footer on every inner page
   const total = P.length;
-  return P.map(([id, title, html], i) => (id === 'cover' || id === 'closing') ? html : html.replace('<section class="page', `<section data-id="${id}" class="page`).replace(/<\/section>$/, `<header class="run"><span>${logo(14)}${esc(c.header)}</span><span>${esc(c.version)}</span></header><footer class="run"><span>www.airpglobal.com</span><span>${String(i + 1).padStart(2, '0')} / ${total}</span></footer></section>`)).join('\n');
+  return P.map(([id, title, html], i) => (id === 'cover' || id === 'closing') ? html : html.replace('<section class="page', `<section id="${id}" data-id="${id}" class="page`).replace(/<\/section>$/, `<header class="run"><span>${logo(14)}${esc(c.header)}</span><span>${esc(c.version)}</span></header><footer class="run"><span>www.airpglobal.com</span><span>${String(i + 1).padStart(2, '0')} / ${total}</span></footer></section>`)).join('\n');
 }
 
 const CSS = fs.readFileSync(path.join(import.meta.dirname, 'style.css'), 'utf8');
 function html(c) {
   const fonts = ['node_modules/@fontsource-variable/geist/index.css', 'node_modules/@fontsource-variable/geist-mono/index.css', 'node_modules/@fontsource/instrument-serif/400-italic.css',
-    ...(c.lang === 'ko' ? ['300', '400', '500', '700'].map((w) => `node_modules/@fontsource/noto-sans-kr/${w}.css`) : [])];
-  return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><title>AIRP Global — Whitepaper</title>${fonts.map((f) => `<link rel="stylesheet" href="${url(f)}">`).join('')}<style>${CSS}</style></head><body>${pages(c)}</body></html>`;
+  ];
+  return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><title>${esc(c.header)}</title>${fonts.map((f) => `<link rel="stylesheet" href="${url(f)}">`).join('')}<style>${CSS}</style></head><body>${pages(c)}</body></html>`;
 }
 
 fs.mkdirSync(path.join(ROOT, 'public/whitepaper'), { recursive: true });
@@ -182,11 +210,18 @@ for (const lang of LANGS) {
   const page = await browser.newPage();
   await page.goto(pathToFileURL(file).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  // enlarge sparse pages (up to 22%) so none is left half empty; the overflow check below still guards the limit
+  await page.evaluate(() => document.querySelectorAll('.page:has(> .fit)').forEach((p) => {
+    const f = p.querySelector('.fit'), end = p.querySelector('footer.run').getBoundingClientRect().top - 14;
+    for (let z = 1.22; z >= 0.9; z -= 0.02) { f.style.zoom = z; if (f.getBoundingClientRect().bottom <= end) return; }
+    f.style.zoom = 0.9;
+  }));
   // a page whose content does not fit would silently lose its bottom: fail loudly instead
-  const over = await page.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => [i + 1, p.dataset.id, p.scrollHeight - p.clientHeight]).filter(([, , d]) => d > 1));
+  const over = await page.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => [i + 1, p.dataset.id, Math.round(p.querySelector('.fit') ? p.querySelector('.fit').getBoundingClientRect().bottom - p.querySelector('footer.run').getBoundingClientRect().top : p.scrollHeight - p.clientHeight)]).filter(([, , d]) => d > 1));
   if (over.length) console.log(`  ${lang}: overflowing pages`, JSON.stringify(over));
   const out = path.join(ROOT, 'public/whitepaper', c.file);
-  await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true, outline: true });
+  fs.writeFileSync(path.join(ROOT, `public/whitepaper/terms-${lang}.html`), termsPage(c));
   if (process.env.PNG) await page.screenshot({ path: file.replace('.html', '.png'), fullPage: true });
   console.log('built', path.relative(ROOT, out), (fs.statSync(out).size / 1024).toFixed(0) + ' KB');
   if (lang === 'en') fs.copyFileSync(out, path.join(ROOT, 'public/whitepaper.pdf'));

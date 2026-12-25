@@ -4,6 +4,7 @@ import { Router, useRouter } from './lib/router';
 import { initScroll } from './lib/scroll';
 import { detectTier, webglAvailable } from './lib/quality';
 import type { Tier } from './lib/quality';
+import Claim from './pages/Claim';
 import Home from './pages/Home';
 import Presale from './pages/Presale';
 import { Faq, NotFound, Roadmap, Tokenomics, Whitepaper } from './pages/Inner';
@@ -31,7 +32,7 @@ function World() {
   return <div className="world" aria-hidden="true">{tier && <Suspense fallback={null}><Stage tier={tier} /></Suspense>}</div>;
 }
 
-const PAGES: Record<string, () => React.ReactNode> = { '/tokenomics/': Tokenomics, '/roadmap/': Roadmap, '/presale/': Presale, '/whitepaper/': Whitepaper, '/faq/': Faq, '/404/': NotFound };
+const PAGES: Record<string, () => React.ReactNode> = { '/tokenomics/': Tokenomics, '/roadmap/': Roadmap, '/presale/': Presale, '/claim/': Claim, '/whitepaper/': Whitepaper, '/faq/': Faq, '/404/': NotFound };
 
 function Page() {
   const { path } = useRouter();

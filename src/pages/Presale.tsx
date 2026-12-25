@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useT } from '../i18n';
-import { autoReconnect, buyTokens, connectMetaMask, connectTrustWallet, disconnectWallet, preview, resetWidget, shortAddr, walletStore } from '../lib/wallet';
+import { autoReconnect, buyTokens, connectMetaMask, connectTrustWallet, disconnectWallet, openSaleTerms, preview, regionClosed, resetWidget, shortAddr, walletStore } from '../lib/wallet';
 import type { Token } from '../lib/wallet';
 import { HARD_CAP, liveStore, TARGET_USD, watchLive } from '../lib/chain';
 import { Icon } from '../ui/icons';
@@ -15,6 +15,7 @@ function Widget() {
   const T = useT(), W = T.presale.widget, C = T.ui.cursor;
   const [token, setToken] = useState<Token>('BNB');
   const [amount, setAmount] = useState('');
+  const [terms, setTerms] = useState(false);
   const L = useSyncExternalStore(liveStore.subscribe, liveStore.get, liveStore.get);
   useEffect(() => { autoReconnect(); return watchLive(); }, []);
   const p = preview(amount, token);
@@ -41,12 +42,14 @@ function Widget() {
           <div className="tabs" role="group" aria-label={W.payToken}>{(['BNB', 'USDT'] as Token[]).map((t) => <button type="button" key={t} aria-pressed={t === token} onClick={() => setToken(t)}>{t}</button>)}</div>
           <input type="number" min="0" step="any" inputMode="decimal" aria-label={`${W.amountIn} ${token}`} placeholder={`0.00 ${token}`} value={amount} onChange={(e) => setAmount(e.target.value)} />
           <dl className="preview"><div><dt>{W.youPay}</dt><dd>{p.pay}</dd></div><div><dt>{W.youReceive}</dt><dd>{p.receive}</dd></div></dl>
-          <Button gold cursor={C.buy} onClick={() => buyTokens(amount, token)}>{W.buy}</Button>
+          {regionClosed() && <p className="warn"><Icon name="warning" size={18} /> {T.wallet.closedRegion}</p>}
+          <label className="terms"><input type="checkbox" checked={terms} onChange={(e) => { if (e.target.checked) openSaleTerms(); setTerms(e.target.checked); }} /><span>{W.terms}</span></label>
+          <Button gold cursor={C.buy} disabled={!terms || regionClosed()} onClick={() => buyTokens(amount, token)}>{W.buy}</Button>
           <small className="warn"><Icon name="warning" size={16} /> {T.presale.contractNote}</small>
         </div>}
         {w.panel === 'tx-approve' && <div className="panel"><h3>{W.approve}</h3><p>{W.approveText}</p></div>}
         {w.panel === 'tx-pending' && <div className="panel"><h3>{W.pending}</h3><p>{W.confirm}</p></div>}
-        {w.panel === 'tx-success' && <div className="panel"><Icon name="check" size={32} /><h3>{W.success}</h3><p>{W.successText}</p><a href={`https://bscscan.com/tx/${w.txHash}`} target="_blank" rel="noopener"><code>{w.txHash.slice(0, 10)}…{w.txHash.slice(-6)}</code> {W.viewTx}</a><Button onClick={() => { setAmount(''); resetWidget(); }}>{W.buyMore}</Button></div>}
+        {w.panel === 'tx-success' && <div className="panel"><Icon name="check" size={32} /><h3>{W.success}</h3><p>{W.successText}</p><a href={`https://bscscan.com/tx/${w.txHash}`} target="_blank" rel="noopener"><code>{w.txHash.slice(0, 10)}…{w.txHash.slice(-6)}</code> {W.viewTx}</a><Button gold href="/claim/">{T.ui.claim}</Button><Button onClick={() => { setAmount(''); resetWidget(); }}>{W.buyMore}</Button></div>}
       </div>
       <small>{W.footer}</small>
     </Glass>
